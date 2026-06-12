@@ -310,6 +310,13 @@ ul {
   z-index: 2;
 }
 
+.page-header__badge-img {
+  display: block;
+  width: 185px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
 .page-header__badge {
   display: inline-block;
   background: var(--dark-navy);
@@ -365,6 +372,72 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+/* Service page header — full-width PORTADA as background */
+.page-header--service {
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  background-color: #f0f8f4;
+}
+
+.page-header--service .page-header__inner {
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(to right, rgba(248,254,252,0.97) 58%, rgba(248,254,252,0.0) 100%);
+  padding: 60px 48px 110px 60px;
+}
+
+.page-header--service .page-header__image {
+  display: none;
+}
+
+.service-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2DB87A, #1C4E82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(28,78,130,0.22);
+}
+
+.service-icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.service-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header__service-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.page-header--service .page-header__title {
+  font-size: 38px;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.page-header--service .page-header__text {
+  font-size: 15px;
+  color: #444444;
+  line-height: 1.85;
+  max-width: 600px;
 }
 
 /* =========================================
@@ -543,6 +616,7 @@ ul {
   flex-wrap: wrap;
 }
 
+
 .card {
   flex: 1;
   min-width: 160px;
@@ -558,6 +632,17 @@ ul {
   overflow: hidden;
   margin-bottom: 12px;
   background: var(--section-bg);
+  position: relative;
+}
+
+.card__image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(to right, #2DB87A 0%, #1C4E82 100%);
 }
 
 .card__image img {
@@ -584,13 +669,14 @@ ul {
   position: absolute;
   top: 0;
   left: calc(100% + 12px);
-  width: 280px;
-  background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-  padding: 24px;
+  width: 300px;
+  background-image: url('../PNGS/CAJA_TEXTO_HORIZONTAL.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 28px 28px 36px;
   z-index: 10;
-  border-bottom: 4px solid var(--green);
 }
 
 .card:hover .card__tooltip {
@@ -599,12 +685,13 @@ ul {
 
 .card__tooltip p {
   font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-gray);
+  color: #1a1a1a;
+  line-height: 1.75;
 }
 
 .card__tooltip strong {
-  color: var(--text-dark);
+  color: #1a1a1a;
+  font-weight: 700;
 }
 
 /* =========================================
@@ -622,41 +709,57 @@ ul {
 .blog-hero {
   position: relative;
   min-height: 260px;
-  background: linear-gradient(135deg, #F0FDF8, #E8F4FC);
+  background-image: url('../PNGS/PORTADA_BLOG.png');
+  background-size: cover;
+  background-position: center;
   overflow: hidden;
   padding: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .blog-hero__title {
   font-family: 'Merriweather', serif;
   font-size: 36px;
-  color: var(--text-dark);
+  color: #1a1a1a;
   margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 8px rgba(255,255,255,0.95), 0 0 20px rgba(255,255,255,0.8);
 }
 
 .blog-hero__subtitle {
   font-size: 15px;
-  color: var(--text-gray);
-  max-width: 460px;
+  color: #1a1a1a;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 6px rgba(255,255,255,0.95), 0 0 16px rgba(255,255,255,0.8);
 }
 
 .blog-subscribe-btn {
   position: absolute;
   right: 60px;
   bottom: 40px;
-  background: var(--green);
-  color: var(--white);
-  padding: 12px 28px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
+  display: block;
+  width: 175px;
+  height: auto;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+
+.blog-subscribe-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .blog-subscribe-btn:hover {
-  background: var(--dark-blue);
+  opacity: 0.85;
 }
 
 .blog-post {
@@ -847,10 +950,20 @@ ul {
    SKOL PAGE
    ========================================= */
 .skol-header {
-  padding: 80px 60px;
-  background: linear-gradient(135deg, #F0FDF8, #E8F4FC);
-  position: relative;
+  min-height: 560px;
+  background: linear-gradient(to right, rgba(45,184,122,0.11) 0%, rgba(255,255,255,0.0) 45%, rgba(28,78,130,0.08) 100%), #f8fefc;
+  display: flex;
+  align-items: stretch;
   overflow: hidden;
+  position: relative;
+}
+
+.skol-header__inner {
+  flex: 0 0 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px 48px 110px 60px;
 }
 
 .skol-header__badge {
@@ -866,27 +979,28 @@ ul {
   font-size: 22px;
   color: var(--white);
   margin-bottom: 32px;
+  flex-shrink: 0;
 }
 
 .skol-header__title {
   font-family: 'Merriweather', serif;
   font-size: 36px;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: #1a1a1a;
   margin-bottom: 24px;
-  max-width: 600px;
+  line-height: 1.35;
 }
 
 .skol-header__text {
   font-size: 15px;
   line-height: 1.85;
-  max-width: 700px;
-  color: var(--text-gray);
+  color: #444444;
 }
 
 .skol-header__link {
   margin-top: 32px;
-  font-size: 16px;
-  color: var(--text-dark);
+  font-size: 15px;
+  color: #1a1a1a;
 }
 
 .skol-header__link a {
@@ -898,6 +1012,31 @@ ul {
 
 .skol-header__link a:hover {
   color: var(--green);
+}
+
+.skol-header__image {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.skol-header__image::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(to right, #f8fefc, transparent);
+  z-index: 1;
+}
+
+.skol-header__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Skol catalog layout */
@@ -940,42 +1079,77 @@ ul {
 }
 
 .skol-course-detail {
-  padding: 40px 48px;
+  padding: 32px 40px;
   display: grid;
   grid-template-columns: 1fr 340px;
-  gap: 48px;
+  gap: 40px;
+  align-items: start;
+}
+
+.skol-course-card {
+  background-image: url('../PNGS/CAJA_TEXTO_VERTICAL.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 20px;
+  padding: 36px 32px 44px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
 }
 
 .skol-course-detail__badge {
+  font-family: 'Merriweather', serif;
   font-weight: 700;
-  color: var(--dark-blue);
-  font-size: 16px;
-  margin-bottom: 20px;
+  color: #1a1a1a;
+  font-size: 18px;
+  margin-bottom: 16px;
 }
 
-.skol-course-detail h3 {
+.skol-course-card h3 {
   font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--text-dark);
-  margin-bottom: 8px;
-  margin-top: 20px;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  margin-top: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.skol-course-detail p,
-.skol-course-detail li {
+.skol-course-card p,
+.skol-course-card li {
   font-size: 13px;
-  color: var(--text-gray);
+  color: #444444;
   line-height: 1.7;
 }
 
-.skol-course-detail ul {
-  list-style: none;
-  padding: 0;
+.skol-course-card ul {
+  list-style: disc;
+  padding-left: 18px;
 }
 
-.skol-course-detail ul li::before {
-  content: '';
+.skol-course-card ul li {
+  margin-bottom: 2px;
+}
+
+.buy-btn-img {
+  display: block;
+  margin-top: auto;
+  padding-top: 28px;
+  max-width: 260px;
+  margin-left: auto;
+}
+
+.buy-btn-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.buy-btn-img img:hover {
+  opacity: 0.85;
 }
 
 .skol-video-box {
