@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contáctenos – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper"><nav class="navbar">
+    <div class="navbar__logo">
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="../index.html">INICIO</a></li>
+      <li>
+        <span>NOSOTROS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../nosotros/quienes-somos.html">¿Quiénes somos?</a></li>
+          <li><a href="../nosotros/mision.html">Misión</a></li>
+          <li><a href="../nosotros/vision.html">Visión</a></li>
+        </ul>
+      </li>
+      <li><a href="../blog/index.html">BLOG</a></li>
+      <li>
+        <span>SERVICIOS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../servicios/cursos-capacitaciones.html">Cursos y capacitaciones</a></li>
+          <li><a href="../servicios/gestion-preventiva.html">Gestión preventiva</a></li>
+          <li><a href="../servicios/programa-emergencias.html">Programa de emergencias</a></li>
+          <li><a href="../servicios/gestion-ambiental.html">Gestión ambiental</a></li>
+          <li><a href="../servicios/ergonomia.html">Ergonomía</a></li>
+          <li><a href="../servicios/operacion-maquinas.html">Operación de máquinas</a></li>
+        </ul>
+      </li>
+      <li><a href="../skol/index.html">SKÖL</a></li>
+      <li><a href="index.html">CONTÁCTENOS</a></li>
+    </ul>
+  </nav></div>
+
+  <!-- CONTACT LAYOUT -->
+  <div class="contact-layout">
+
+    <!-- FORM -->
+    <section class="contact-form-section">
+      <h2>Contáctenos</h2>
+      <p>
+        Sus comentarios son muy importantes para nosotros, lo invitamos a que ingrese sus datos
+        personales y comentarios en el siguiente formulario.<br />
+        <em>Sería un gusto atenderle</em>
+      </p>
+
+      <form class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" required></textarea>
+        </div>
+
+        <p class="form-validation">Validación de información:</p>
+        <div class="form-captcha">
+          <span class="captcha-question">Por favor sumar: </span>
+          <input type="number" class="captcha-answer" data-expected="0" required />
+        </div>
+
+        <label class="form-checkbox">
+          <input type="checkbox" class="consent-checkbox" required />
+          Autorizo a Consultores Lusan el envío de información de sus productos y el uso de mis
+          datos de contacto
+        </label>
+
+        <button type="submit" class="form-submit">Enviar mensaje</button>
+      </form>
+
+      <!-- Social links -->
+      <div class="social-links">
+        <a href="#" title="Facebook" style="background:#1877F2; color:#fff;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" title="Instagram" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/>
+          </svg>
+        </a>
+        <a href="#" title="WhatsApp" style="background:#25D366; color:#fff;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+        <a href="#" title="X (Twitter)" style="background:#000; color:#fff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="#" title="TikTok" style="background:#000; color:#fff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.79a8.18 8.18 0 004.78 1.52V6.85a4.85 4.85 0 01-1.01-.16z"/>
+          </svg>
+        </a>
+        <a href="#" title="LinkedIn" style="background:#0A66C2; color:#fff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- IMAGE -->
+    <div class="contact-image-section">
+      <img src="../PNGS/LOGO_NEGRO.png" alt="LUSAN" />
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
+    <div class="footer__links">
+      <a href="../nosotros/quienes-somos.html">Nosotros</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../servicios/cursos-capacitaciones.html">Servicios</a>
+      <a href="../skol/index.html">Sköl</a>
+      <a href="index.html">Contáctenos</a>
+    </div>
+    <span class="footer__copy">&copy; 2024 Consultores Lusan. Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Fuentes locales (no necesarias, el sitio usa Google Fonts CDN)
+TIPOGRAFIAS/
+
+# macOS
+.DS_Store
+**/.DS_Store
+PNGS/._*
+PNGS/._.DS_Store
+
+# Windows
+Thumbs.db
+
+# Python
+*.pyc
+__pycache__/
+
+# Claude Code (local AI config)
+.claude/
+
+# Editor
+.vscode/settings.json
+*.log

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Cursos – Sköl – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper"><nav class="navbar">
+    <div class="navbar__logo">
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="../index.html">INICIO</a></li>
+      <li>
+        <span>NOSOTROS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../nosotros/quienes-somos.html">¿Quiénes somos?</a></li>
+          <li><a href="../nosotros/mision.html">Misión</a></li>
+          <li><a href="../nosotros/vision.html">Visión</a></li>
+        </ul>
+      </li>
+      <li><a href="../blog/index.html">BLOG</a></li>
+      <li>
+        <span>SERVICIOS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../servicios/cursos-capacitaciones.html">Cursos y capacitaciones</a></li>
+          <li><a href="../servicios/gestion-preventiva.html">Gestión preventiva</a></li>
+          <li><a href="../servicios/programa-emergencias.html">Programa de emergencias</a></li>
+          <li><a href="../servicios/gestion-ambiental.html">Gestión ambiental</a></li>
+          <li><a href="../servicios/ergonomia.html">Ergonomía</a></li>
+          <li><a href="../servicios/operacion-maquinas.html">Operación de máquinas</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html">SKÖL</a></li>
+      <li><a href="../contactenos/index.html">CONTÁCTENOS</a></li>
+    </ul>
+  </nav></div>
+
+  <!-- CATALOG LAYOUT -->
+  <div class="skol-catalog">
+
+    <!-- SIDEBAR -->
+    <aside class="skol-sidebar">
+      <div style="display:flex; align-items:center; gap:12px; padding:0 24px 24px;">
+        <div class="skol-header__badge" style="width:48px; height:48px; font-size:14px; margin-bottom:0;">Sköl</div>
+        <h3 style="padding:0; font-size:15px;">Catálogo de cursos</h3>
+      </div>
+      <a href="#" class="active" data-target="panel-seguridad-industrial">-Seguridad Industrial</a>
+      <a href="#" data-target="panel-sector-servicios">-Seguridad en el sector servicios</a>
+      <a href="#" data-target="panel-sistema-admin">-Sistema Administrativo</a>
+      <a href="#" data-target="panel-salud-preventiva">-Salud Preventiva</a>
+      <a href="#" data-target="panel-ergonomia">-Ergonomía</a>
+      <a href="#" data-target="panel-alto-riesgo">-Operaciones de alto riesgo</a>
+      <a href="#" data-target="panel-gestion-ambiental">-Gestión Ambiental</a>
+    </aside>
+
+    <!-- COURSE PANELS -->
+    <div style="overflow-y: auto;">
+
+      <!-- Gestión Ambiental (shown by default as per PDF) -->
+      <div id="panel-gestion-ambiental" class="skol-panel">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Gestión Ambiental</p>
+            <p>
+              La gestión ambiental se presenta como una herramienta estratégica para mejorar la
+              competitividad y la eficiencia institucional mediante la aplicación de normativas y
+              políticas responsables que reducen el impacto ecológico.
+            </p>
+
+            <h3>Objetivos</h3>
+            <p>
+              El texto se resume en tres pilares clave: capacitar en la evaluación de impactos,
+              diseñar estrategias alineadas con los ODS e implementar sistemas de gestión bajo
+              estándares internacionales y normativas vigentes.
+            </p>
+
+            <h3>Alcance</h3>
+            <p>
+              Este curso capacita a profesionales de los sectores público y privado para implementar
+              soluciones sostenibles, cubriendo desde el diagnóstico inicial del impacto ambiental
+              hasta la ejecución de planes de mejora continua.
+            </p>
+
+            <h3>Temario</h3>
+            <ul>
+              <li>Fundamentos de la Gestión Ambiental</li>
+              <li>Identificación de Aspectos e Impactos</li>
+              <li>Economía Circular</li>
+              <li>Normativa Internacional</li>
+              <li>Indicadores de Desempeño</li>
+            </ul>
+
+            <h3>Inversión</h3>
+            <p>
+              Precio: ₡65,000 (I.V.I. incluido)<br />
+              Consulta por nuestros descuentos especiales para grupos corporativos o estudiantes.
+            </p>
+
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seguridad Industrial -->
+      <div id="panel-seguridad-industrial" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Seguridad Industrial</p>
+            <p>
+              Curso orientado a la prevención de riesgos en sectores industriales, cubriendo los
+              procedimientos y lineamientos nacionales e internacionales más relevantes.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector Servicios -->
+      <div id="panel-sector-servicios" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Seguridad en el sector servicios</p>
+            <p>
+              Formación en prevención de riesgos para call centers, hotelería, oficentros y
+              centros comerciales, adaptada a la dinámica de cada actividad.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sistema Administrativo -->
+      <div id="panel-sistema-admin" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Sistema Administrativo</p>
+            <p>
+              Capacitación para la integración e implementación de estructuras organizativas y
+              sistemas de gestión en salud ocupacional, emergencias y ambiente.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salud Preventiva -->
+      <div id="panel-salud-preventiva" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Salud Preventiva</p>
+            <p>
+              Programas orientados a la promoción de la salud integral del trabajador y la
+              prevención de enfermedades ocupacionales.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ergonomía -->
+      <div id="panel-ergonomia" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Ergonomía</p>
+            <p>
+              Capacitación en identificación y control de riesgos ergonómicos para reducir TME y
+              optimizar el confort y rendimiento del trabajador.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operaciones de alto riesgo -->
+      <div id="panel-alto-riesgo" class="skol-panel" style="display:none;">
+        <div class="skol-course-detail">
+          <div>
+            <p class="skol-course-detail__badge">Operaciones de alto riesgo</p>
+            <p>
+              Formación especializada para trabajos en altura, espacios confinados, LOTO, trabajos
+              en caliente y otras actividades de alta peligrosidad.
+            </p>
+            <h3>Inversión</h3>
+            <p>Precio: ₡65,000 (I.V.I. incluido)</p>
+            <a href="../contactenos/index.html" class="buy-btn" style="max-width:280px; margin-top:32px; display:inline-block; text-decoration:none; text-align:center;">
+              Comprar curso
+            </a>
+          </div>
+          <div>
+            <div class="skol-video-box">
+              <div class="skol-video-play"></div>
+              <p class="skol-video-label">Video paso a paso a la plataforma de pago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
+    <div class="footer__links">
+      <a href="../nosotros/quienes-somos.html">Nosotros</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../servicios/cursos-capacitaciones.html">Servicios</a>
+      <a href="index.html">Sköl</a>
+      <a href="../contactenos/index.html">Contáctenos</a>
+    </div>
+    <span class="footer__copy">&copy; 2024 Consultores Lusan. Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    /* Show first panel by default */
+    const firstPanel = document.getElementById('panel-seguridad-industrial');
+    if (firstPanel) firstPanel.style.display = 'block';
+    document.getElementById('panel-gestion-ambiental').style.display = 'none';
+  </script>
+</body>
+</html>
