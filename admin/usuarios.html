@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Usuarios – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .admin-layout { display: flex; min-height: 100vh; }
+    .admin-sidebar {
+      width: 260px; flex-shrink: 0; background: #1C4E82; color: #fff;
+      display: flex; flex-direction: column;
+    }
+    .admin-sidebar__header {
+      padding: 28px 24px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .admin-sidebar__header img { height: 36px; }
+    .admin-sidebar__header span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; }
+    .admin-sidebar__nav { flex: 1; padding: 16px 0; }
+    .admin-sidebar__nav a {
+      display: flex; align-items: center; gap: 12px; padding: 14px 24px; color: rgba(255,255,255,0.7);
+      text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.2s;
+    }
+    .admin-sidebar__nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .admin-sidebar__nav a.active { background: rgba(45,184,122,0.3); color: #fff; font-weight: 700; border-left: 3px solid #2DB87A; }
+    .admin-sidebar__nav a .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+    .admin-sidebar__user {
+      padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(255,255,255,0.6);
+    }
+    .admin-sidebar__user strong { display: block; color: #fff; font-size: 13px; margin-bottom: 2px; }
+    .admin-sidebar__user .role-badge {
+      display: inline-block; background: #2DB87A; color: #fff; padding: 2px 10px; border-radius: 20px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; margin-top: 6px;
+    }
+    .admin-main { flex: 1; background: #f5f7fa; }
+    .admin-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px; background: #fff; border-bottom: 1px solid #e8e8e8;
+    }
+    .admin-topbar h1 { font-family: 'Merriweather', serif; font-size: 22px; color: #1a1a1a; }
+    .admin-topbar__actions { display: flex; gap: 12px; }
+    .btn-primary { padding: 10px 20px; background: #2DB87A; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+    .btn-primary:hover { background: #249e66; }
+    .btn-secondary { padding: 10px 20px; background: #e8e8e8; color: #444; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+    .admin-content { padding: 40px; }
+
+    .users-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .users-table th {
+      background: #f8f9fa; padding: 14px 20px; text-align: left; font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .users-table td { padding: 14px 20px; font-size: 14px; color: #1a1a1a; border-top: 1px solid #f0f0f0; }
+    .users-table tr:hover td { background: #f8fefc; }
+    .role-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .role-tag--admin { background: #dbeafe; color: #1e40af; }
+    .role-tag--trabajador { background: #dcfce7; color: #166534; }
+    .role-tag--usuario { background: #f3f4f6; color: #374151; }
+    .status-active { color: #16a34a; font-weight: 600; }
+    .status-inactive { color: #dc2626; font-weight: 600; }
+    .btn-sm { padding: 6px 14px; font-size: 12px; border-radius: 6px; cursor: pointer; border: none; font-weight: 600; font-family: 'Montserrat', sans-serif; }
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-edit:hover { background: #bfdbfe; }
+    .btn-delete { background: #fee2e2; color: #dc2626; }
+    .btn-delete:hover { background: #fecaca; }
+
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; padding: 36px; width: 100%; max-width: 460px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-family: 'Merriweather', serif; font-size: 20px; margin-bottom: 24px; color: #1a1a1a; }
+    .modal label {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+      color: #444; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.05em;
+    }
+    .modal input, .modal select {
+      width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 8px;
+      font-size: 14px; font-family: 'Montserrat', sans-serif; margin-bottom: 16px; box-sizing: border-box;
+    }
+    .modal input:focus, .modal select:focus { outline: none; border-color: #2DB87A; }
+    .modal__actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+    .modal__error { background: #fef2f2; color: #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header">
+        <img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" />
+        <span>ADMIN PANEL</span>
+      </div>
+      <nav class="admin-sidebar__nav">
+        <a href="index.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="usuarios.html" class="active"><span class="nav-icon">👥</span> Gestión de Usuarios</a>
+        <a href="blog.html"><span class="nav-icon">📝</span> Gestionar Blog</a>
+        <a href="skol.html"><span class="nav-icon">🎓</span> Gestionar SKÖL</a>
+        <a href="servicios.html"><span class="nav-icon">⚙️</span> Gestionar Servicios</a>
+      </nav>
+      <div class="admin-sidebar__user">
+        <strong id="userName">Cargando...</strong>
+        <span id="userEmail">...</span>
+        <span class="role-badge" id="userRole">...</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <h1>Gestión de Usuarios</h1>
+        <div class="admin-topbar__actions">
+          <button class="btn-primary" id="btnNewUser">+ Nuevo Usuario</button>
+          <button class="btn-secondary" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Fecha de Registro</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody">
+            <tr><td colspan="7" style="text-align:center; padding:40px; color:#999;">Cargando usuarios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create/Edit User -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <h2 id="modalTitle">Nuevo Usuario</h2>
+      <div class="modal__error" id="modalError"></div>
+      <form id="userForm">
+        <input type="hidden" id="userId" />
+        <label for="modalNombre">Nombre completo</label>
+        <input type="text" id="modalNombre" required />
+        <label for="modalEmail">Correo electrónico</label>
+        <input type="email" id="modalEmail" required />
+        <label for="modalPassword">Contraseña</label>
+        <input type="password" id="modalPassword" placeholder="Mínimo 6 caracteres" />
+        <label for="modalRole">Rol</label>
+        <select id="modalRole">
+          <option value="usuario">Usuario</option>
+          <option value="trabajador">Trabajador</option>
+          <option value="administrador">Administrador</option>
+        </select>
+        <div class="modal__actions">
+          <button type="button" class="btn-secondary" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnSaveUser">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const token = localStorage.getItem('lusan_token');
+    const headers = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+    (async () => {
+      const user = requireAuth();
+      if (!user) return;
+      if (user.role !== 'administrador') {
+        alert('Solo los administradores pueden acceder a esta sección');
+        window.location.href = 'index.html';
+        return;
+      }
+      document.getElementById('userName').textContent = user.nombre;
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userRole').textContent = user.role;
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      loadUsers();
+    })();
+
+    async function loadUsers() {
+      const res = await fetch('/api/users', { headers });
+      const data = await res.json();
+      const tbody = document.getElementById('usersBody');
+      tbody.innerHTML = '';
+
+      data.users.forEach(u => {
+        const roleClass = u.role === 'administrador' ? 'role-tag--admin' : u.role === 'trabajador' ? 'role-tag--trabajador' : 'role-tag--usuario';
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${u.id}</td>
+          <td>${u.nombre}</td>
+          <td>${u.email}</td>
+          <td><span class="role-tag ${roleClass}">${u.role}</span></td>
+          <td><span class="${u.active ? 'status-active' : 'status-inactive'}">${u.active ? 'Activo' : 'Inactivo'}</span></td>
+          <td>${new Date(u.created_at).toLocaleDateString('es-CR')}</td>
+          <td>
+            <button class="btn-sm btn-edit" onclick="editUser(${u.id})">Editar</button>
+            <button class="btn-sm btn-delete" onclick="deleteUser(${u.id}, '${u.nombre}')">Eliminar</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    let allUsers = [];
+    async function editUser(id) {
+      const res = await fetch('/api/users', { headers });
+      const data = await res.json();
+      const u = data.users.find(x => x.id === id);
+      if (!u) return;
+
+      document.getElementById('modalTitle').textContent = 'Editar Usuario';
+      document.getElementById('userId').value = u.id;
+      document.getElementById('modalNombre').value = u.nombre;
+      document.getElementById('modalEmail').value = u.email;
+      document.getElementById('modalPassword').value = '';
+      document.getElementById('modalPassword').placeholder = 'Dejar vacío para no cambiar';
+      document.getElementById('modalPassword').required = false;
+      document.getElementById('modalRole').value = u.role;
+      document.getElementById('userModal').classList.add('open');
+    }
+
+    async function deleteUser(id, nombre) {
+      if (!confirm(`¿Estás seguro de eliminar a "${nombre}"?`)) return;
+      const res = await fetch('/api/users/' + id, { method: 'DELETE', headers });
+      if (res.ok) {
+        loadUsers();
+      } else {
+        const data = await res.json();
+        alert(data.error || 'Error al eliminar usuario');
+      }
+    }
+
+    document.getElementById('btnNewUser').addEventListener('click', () => {
+      document.getElementById('modalTitle').textContent = 'Nuevo Usuario';
+      document.getElementById('userForm').reset();
+      document.getElementById('userId').value = '';
+      document.getElementById('modalPassword').required = true;
+      document.getElementById('modalPassword').placeholder = 'Mínimo 6 caracteres';
+      document.getElementById('modalError').style.display = 'none';
+      document.getElementById('userModal').classList.add('open');
+    });
+
+    document.getElementById('btnCancelModal').addEventListener('click', () => {
+      document.getElementById('userModal').classList.remove('open');
+    });
+
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorDiv = document.getElementById('modalError');
+      errorDiv.style.display = 'none';
+
+      const id = document.getElementById('userId').value;
+      const body = {
+        nombre: document.getElementById('modalNombre').value,
+        email: document.getElementById('modalEmail').value,
+        role: document.getElementById('modalRole').value
+      };
+      const password = document.getElementById('modalPassword').value;
+
+      try {
+        if (id) {
+          await fetch('/api/users/' + id, { method: 'PUT', headers, body: JSON.stringify(body) });
+          if (password) {
+            await fetch('/api/users/' + id + '/password', { method: 'PUT', headers, body: JSON.stringify({ password }) });
+          }
+        } else {
+          if (!password || password.length < 6) {
+            throw new Error('La contraseña debe tener al menos 6 caracteres');
+          }
+          body.password = password;
+          const res = await fetch('/api/users', { method: 'POST', headers, body: JSON.stringify(body) });
+          if (!res.ok) {
+            const data = await res.json();
+            throw new Error(data.error);
+          }
+        }
+        document.getElementById('userModal').classList.remove('open');
+        loadUsers();
+      } catch (err) {
+        errorDiv.textContent = err.message;
+        errorDiv.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

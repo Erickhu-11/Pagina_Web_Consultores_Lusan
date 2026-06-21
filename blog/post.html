@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .post-detail { max-width: 860px; margin: 0 auto; padding: 60px 40px; }
+    .post-detail__back { display: inline-flex; align-items: center; gap: 6px; color: #2DB87A; text-decoration: none; font-size: 13px; font-weight: 600; margin-bottom: 32px; }
+    .post-detail__back:hover { text-decoration: underline; }
+    .post-detail__image { width: 100%; max-height: 420px; border-radius: 16px; overflow: hidden; margin-bottom: 32px; }
+    .post-detail__image img { width: 100%; height: 100%; object-fit: cover; }
+    .post-detail__meta { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .post-detail__meta span { font-size: 13px; color: #666; display: flex; align-items: center; gap: 5px; }
+    .post-detail__title { font-family: 'Merriweather', serif; font-size: 34px; color: #1a1a1a; line-height: 1.35; margin-bottom: 20px; }
+    .post-detail__desc { font-size: 17px; color: #555; line-height: 1.8; margin-bottom: 32px; font-style: italic; border-left: 4px solid #2DB87A; padding-left: 20px; }
+    .post-detail__content { font-size: 16px; color: #1a1a1a; line-height: 1.85; }
+    .post-detail__content h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; color: #1C4E82; margin: 32px 0 12px; }
+    .post-detail__content ul { padding-left: 24px; margin: 12px 0; }
+    .post-detail__content li { margin-bottom: 8px; }
+    .post-detail__content p { margin-bottom: 16px; }
+    .post-detail__content strong { color: #1a1a1a; }
+    .post-detail__links { margin-top: 40px; padding: 24px; background: #f0fdf4; border-radius: 12px; }
+    .post-detail__links h4 { font-family: 'Montserrat', sans-serif; font-size: 14px; color: #1C4E82; margin-bottom: 12px; }
+    .post-detail__links a { display: block; color: #2DB87A; font-size: 14px; margin-bottom: 6px; word-break: break-all; }
+    .post-detail__author { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #eee; }
+    .post-detail__author-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #2DB87A, #1C4E82); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; }
+    .post-detail__author-info { font-size: 14px; }
+    .post-detail__author-info strong { display: block; color: #1a1a1a; }
+    .post-detail__author-info span { color: #999; font-size: 12px; }
+    .post-loading { text-align: center; padding: 120px 40px; color: #999; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper"><nav class="navbar">
+    <div class="navbar__logo">
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="../index.html">INICIO</a></li>
+      <li>
+        <span>NOSOTROS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../nosotros/quienes-somos.html">¿Quiénes somos?</a></li>
+          <li><a href="../nosotros/mision.html">Misión</a></li>
+          <li><a href="../nosotros/vision.html">Visión</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html">BLOG</a></li>
+      <li>
+        <span>SERVICIOS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../servicios/cursos-capacitaciones.html">Cursos y capacitaciones</a></li>
+          <li><a href="../servicios/gestion-preventiva.html">Gestión preventiva</a></li>
+          <li><a href="../servicios/programa-emergencias.html">Programa de emergencias</a></li>
+          <li><a href="../servicios/gestion-ambiental.html">Gestión ambiental</a></li>
+          <li><a href="../servicios/ergonomia.html">Ergonomía</a></li>
+          <li><a href="../servicios/operacion-maquinas.html">Operación de máquinas</a></li>
+        </ul>
+      </li>
+      <li><a href="../skol/index.html">SKÖL</a></li>
+      <li><a href="../contactenos/index.html">CONTÁCTENOS</a></li>
+    </ul>
+  </nav></div>
+
+  <div class="post-loading" id="postLoading">Cargando publicación...</div>
+  <div class="post-detail" id="postDetail" style="display:none;"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
+    <div class="footer__links">
+      <a href="../nosotros/quienes-somos.html">Nosotros</a>
+      <a href="index.html">Blog</a>
+      <a href="../servicios/cursos-capacitaciones.html">Servicios</a>
+      <a href="../skol/index.html">Sköl</a>
+      <a href="../contactenos/index.html">Contáctenos</a>
+    </div>
+    <span class="footer__copy">&copy; 2024 Consultores Lusan. Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    (async () => {
+      const id = new URLSearchParams(window.location.search).get('id');
+      if (!id) { window.location.href = 'index.html'; return; }
+
+      const res = await fetch('/api/posts/' + id);
+      if (!res.ok) {
+        document.getElementById('postLoading').textContent = 'Publicación no encontrada.';
+        return;
+      }
+
+      const { post } = await res.json();
+      document.title = post.titulo + ' – Blog LUSAN';
+
+      let linksHtml = '';
+      try {
+        const links = JSON.parse(post.links || '[]');
+        if (links.length > 0) {
+          linksHtml = `
+            <div class="post-detail__links">
+              <h4>Enlaces relacionados</h4>
+              ${links.map(l => `<a href="${l}" target="_blank">${l}</a>`).join('')}
+            </div>`;
+        }
+      } catch(e) {}
+
+      const initials = (post.autor_nombre || 'L').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+      document.getElementById('postDetail').innerHTML = `
+        <a href="index.html" class="post-detail__back">← Volver al Blog</a>
+
+        ${post.imagen_principal ? `
+          <div class="post-detail__image">
+            <img src="${post.imagen_principal}" alt="${post.titulo}" />
+          </div>` : ''}
+
+        <div class="post-detail__meta">
+          <span>📅 ${new Date(post.created_at).toLocaleDateString('es-CR', { year:'numeric', month:'long', day:'numeric' })}</span>
+          <span>✍️ ${post.autor_nombre || 'LUSAN'}</span>
+        </div>
+
+        <h1 class="post-detail__title">${post.titulo}</h1>
+
+        ${post.descripcion ? `<div class="post-detail__desc">${post.descripcion}</div>` : ''}
+
+        <div class="post-detail__content">${post.contenido || ''}</div>
+
+        ${linksHtml}
+
+        <div class="post-detail__author">
+          <div class="post-detail__author-avatar">${initials}</div>
+          <div class="post-detail__author-info">
+            <strong>${post.autor_nombre || 'LUSAN'}</strong>
+            <span>Consultores LUSAN</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('postLoading').style.display = 'none';
+      document.getElementById('postDetail').style.display = 'block';
+    })();
+  </script>
+</body>
+</html>

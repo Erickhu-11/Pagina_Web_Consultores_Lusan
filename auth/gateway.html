@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenido – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .gateway { display: flex; min-height: 100vh; }
+    .gateway__left {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1C4E82 0%, #2DB87A 100%); color: #fff; padding: 60px;
+    }
+    .gateway__left img { width: 120px; margin-bottom: 32px; }
+    .gateway__left h1 { font-family: 'Merriweather', serif; font-size: 28px; margin-bottom: 12px; text-align: center; }
+    .gateway__left p { font-size: 15px; opacity: 0.85; text-align: center; max-width: 340px; line-height: 1.7; }
+    .gateway__right {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #f8fefc; padding: 60px;
+    }
+    .gateway__right h2 {
+      font-family: 'Merriweather', serif; font-size: 24px; color: #1a1a1a; margin-bottom: 12px;
+    }
+    .gateway__right p { font-size: 14px; color: #666; margin-bottom: 40px; }
+    .gateway__options { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 340px; }
+    .gateway__btn {
+      display: flex; align-items: center; gap: 14px; padding: 18px 24px; border-radius: 14px;
+      text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: none;
+    }
+    .gateway__btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(28,78,130,0.18); }
+    .gateway__btn--guest {
+      background: #fff; color: #1a1a1a; border: 2px solid #e0e0e0;
+    }
+    .gateway__btn--login {
+      background: #1C4E82; color: #fff;
+    }
+    .gateway__btn--register {
+      background: #2DB87A; color: #fff;
+    }
+    .gateway__btn-icon {
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .gateway__btn--guest .gateway__btn-icon { background: #f0f0f0; }
+    .gateway__btn--login .gateway__btn-icon { background: rgba(255,255,255,0.2); }
+    .gateway__btn--register .gateway__btn-icon { background: rgba(255,255,255,0.2); }
+    .gateway__btn-text small { display: block; font-size: 11px; font-weight: 400; opacity: 0.75; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="gateway">
+    <div class="gateway__left">
+      <img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" />
+      <h1>Consultores LUSAN</h1>
+      <p>Firma consultora especializada en Salud, Seguridad y Ambiente (EHS)</p>
+    </div>
+    <div class="gateway__right">
+      <h2>Bienvenido</h2>
+      <p>Selecciona cómo deseas continuar</p>
+      <div class="gateway__options">
+        <a href="../index.html" class="gateway__btn gateway__btn--guest">
+          <span class="gateway__btn-icon">👤</span>
+          <span class="gateway__btn-text">Continuar como invitado<small>Explorar el sitio sin cuenta</small></span>
+        </a>
+        <a href="login.html" class="gateway__btn gateway__btn--login">
+          <span class="gateway__btn-icon">🔑</span>
+          <span class="gateway__btn-text">Iniciar sesión<small>Ya tengo una cuenta</small></span>
+        </a>
+        <a href="register.html" class="gateway__btn gateway__btn--register">
+          <span class="gateway__btn-icon">✨</span>
+          <span class="gateway__btn-text">Crear cuenta<small>Registrarme como usuario</small></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

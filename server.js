@@ -1,0 +1,42 @@
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+
+const authRoutes = require('./routes/auth');
+const userRoutes = require('./routes/users');
+const postRoutes = require('./routes/posts');
+const subscriberRoutes = require('./routes/subscribers');
+const skolRoutes = require('./routes/skol');
+const serviciosRoutes = require('./routes/servicios');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/posts', postRoutes);
+app.use('/api/subscribers', subscriberRoutes);
+app.use('/api/skol', skolRoutes);
+app.use('/api/servicios', serviciosRoutes);
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+app.use(express.static(path.join(__dirname), {
+  extensions: ['html'],
+  index: 'index.html'
+}));
+
+app.get('*', (req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Ruta no encontrada' });
+  }
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`LUSAN server running at http://localhost:${PORT}`);
+  console.log(`Admin login: admin@lusan.com / Admin2024!`);
+});

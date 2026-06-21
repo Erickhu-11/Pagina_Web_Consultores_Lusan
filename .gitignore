@@ -17,6 +17,12 @@ __pycache__/
 # Claude Code (local AI config)
 .claude/
 
+# Node
+node_modules/
+
+# Database
+database/*.db
+
 # Editor
 .vscode/settings.json
 *.log

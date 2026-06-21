@@ -1,0 +1,11 @@
+﻿{
+  "agentId": 2,
+  "agentName": "ERICKPC",
+  "poolId": 1,
+  "poolName": "Default",
+  "serverUrl": "https://pipelinesghubeus14.actions.githubusercontent.com/ERsHPtow5jTdCxnibA5TQOjz2NgfIURShbarbPCvAf2rqZ4TL2/",
+  "gitHubUrl": "https://github.com/Erickhu-11/Pagina_Web_Consultores_Lusan",
+  "workFolder": "_work",
+  "useV2Flow": true,
+  "serverUrlV2": "https://broker.actions.githubusercontent.com/"
+}

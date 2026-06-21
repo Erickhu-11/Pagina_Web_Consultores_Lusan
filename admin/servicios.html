@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestionar Servicios – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .admin-layout{display:flex;min-height:100vh}.admin-sidebar{width:260px;flex-shrink:0;background:#1C4E82;color:#fff;display:flex;flex-direction:column}.admin-sidebar__header{padding:28px 24px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:14px}.admin-sidebar__header img{height:36px}.admin-sidebar__header span{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em}.admin-sidebar__nav{flex:1;padding:16px 0}.admin-sidebar__nav a{display:flex;align-items:center;gap:12px;padding:14px 24px;color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;transition:all .2s}.admin-sidebar__nav a:hover{background:rgba(255,255,255,0.1);color:#fff}.admin-sidebar__nav a.active{background:rgba(45,184,122,0.3);color:#fff;font-weight:700;border-left:3px solid #2DB87A}.admin-sidebar__nav a .nav-icon{font-size:18px;width:24px;text-align:center}.admin-sidebar__user{padding:20px 24px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;color:rgba(255,255,255,0.6)}.admin-sidebar__user strong{display:block;color:#fff;font-size:13px;margin-bottom:2px}.admin-sidebar__user .role-badge{display:inline-block;background:#2DB87A;color:#fff;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase;margin-top:6px}.admin-main{flex:1;background:#f5f7fa}.admin-topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;background:#fff;border-bottom:1px solid #e8e8e8}.admin-topbar h1{font-family:'Merriweather',serif;font-size:22px;color:#1a1a1a}.admin-topbar__actions{display:flex;gap:12px}.btn-primary{padding:10px 20px;background:#2DB87A;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Montserrat',sans-serif;text-decoration:none}.btn-primary:hover{background:#249e66}.btn-secondary{padding:10px 20px;background:#e8e8e8;color:#444;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Montserrat',sans-serif}.admin-content{padding:40px}
+    .svc-list{display:flex;flex-direction:column;gap:20px}
+    .svc-item{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .svc-item__header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+    .svc-item__icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2DB87A,#1C4E82);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .svc-item__icon img{width:28px;height:28px;object-fit:contain}
+    .svc-item__info{flex:1}
+    .svc-item__name{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;color:#1a1a1a}
+    .svc-item__slug{font-size:11px;color:#999;font-family:monospace}
+    .svc-item__actions{display:flex;gap:8px}
+    .btn-sm{padding:8px 14px;font-size:12px;border-radius:6px;cursor:pointer;border:none;font-weight:600;font-family:'Montserrat',sans-serif;text-decoration:none}.btn-edit{background:#dbeafe;color:#1e40af}.btn-delete{background:#fee2e2;color:#dc2626}
+    .cards-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+    .card-item{background:#f8f9fa;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;color:#444}
+    .card-item img{width:40px;height:30px;border-radius:4px;object-fit:cover}
+    .card-item__actions{display:flex;gap:4px;margin-left:auto}
+    .card-item__actions button{padding:4px 8px;font-size:10px;border-radius:4px;cursor:pointer;border:none;font-weight:700}
+    .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center}.modal-overlay.open{display:flex}.modal{background:#fff;border-radius:16px;padding:36px;width:100%;max-width:560px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}.modal h2{font-family:'Merriweather',serif;font-size:20px;margin-bottom:24px;color:#1a1a1a}.modal label{display:block;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#444;text-transform:uppercase;margin-bottom:6px;letter-spacing:.05em}.modal input,.modal textarea,.modal select{width:100%;padding:12px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:14px;font-family:'Montserrat',sans-serif;margin-bottom:16px;box-sizing:border-box}.modal input:focus,.modal textarea:focus{outline:none;border-color:#2DB87A}.modal textarea{min-height:60px;resize:vertical}.modal__actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}.modal__error{background:#fef2f2;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__header"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /><span>ADMIN PANEL</span></div>
+      <nav class="admin-sidebar__nav">
+        <a href="index.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="usuarios.html" id="nav-usuarios"><span class="nav-icon">👥</span> Gestión de Usuarios</a>
+        <a href="blog.html"><span class="nav-icon">📝</span> Gestionar Blog</a>
+        <a href="skol.html"><span class="nav-icon">🎓</span> Gestionar SKÖL</a>
+        <a href="servicios.html" class="active"><span class="nav-icon">⚙️</span> Gestionar Servicios</a>
+      </nav>
+      <div class="admin-sidebar__user"><strong id="userName">...</strong><span id="userEmail">...</span><span class="role-badge" id="userRole">...</span></div>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <h1>Gestionar Servicios</h1>
+        <div class="admin-topbar__actions">
+          <button class="btn-primary" id="btnNewSvc">+ Nuevo Servicio</button>
+          <button class="btn-secondary" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+      <div class="admin-content"><div class="svc-list" id="svcList"></div></div>
+    </div>
+  </div>
+
+  <!-- Modal: Service -->
+  <div class="modal-overlay" id="svcModal"><div class="modal">
+    <h2 id="svcModalTitle">Nuevo Servicio</h2>
+    <div class="modal__error" id="svcError"></div>
+    <form id="svcForm">
+      <input type="hidden" id="svcId" />
+      <label>Nombre</label><input type="text" id="sNombre" required />
+      <label>Slug (URL)</label><input type="text" id="sSlug" required placeholder="ej: gestion-preventiva" />
+      <label>Label</label><input type="text" id="sLabel" />
+      <label>Título principal</label><input type="text" id="sTitulo" required />
+      <label>Descripción</label><textarea id="sDesc" rows="3"></textarea>
+      <label>Ruta icono</label><input type="text" id="sIcono" placeholder="/PNGS/Icono_..." />
+      <label>Ruta portada</label><input type="text" id="sPortada" placeholder="/PNGS/PORTADA_..." />
+      <div class="modal__actions">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('svcModal').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div></div>
+
+  <!-- Modal: Card -->
+  <div class="modal-overlay" id="cardModal"><div class="modal">
+    <h2 id="cardModalTitle">Nueva Card</h2>
+    <div class="modal__error" id="cardError"></div>
+    <form id="cardForm">
+      <input type="hidden" id="cardId" />
+      <input type="hidden" id="cardSvcId" />
+      <label>Label / Nombre</label><input type="text" id="cLabel" required />
+      <label>Ruta imagen</label><input type="text" id="cImagen" placeholder="/PNGS/..." />
+      <label>Tooltip (descripción al pasar el mouse)</label><textarea id="cTooltip" rows="4"></textarea>
+      <div class="modal__actions">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('cardModal').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div></div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const token = localStorage.getItem('lusan_token');
+    const H = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+    (async () => {
+      const user = requireAuth();
+      if (!user || (user.role !== 'administrador' && user.role !== 'trabajador')) { window.location.href = '../index.html'; return; }
+      document.getElementById('userName').textContent = user.nombre;
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userRole').textContent = user.role;
+      if (user.role !== 'administrador') document.getElementById('nav-usuarios').classList.add('hidden');
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      load();
+    })();
+
+    async function load() {
+      const res = await fetch('/api/servicios/all', { headers: H });
+      const { servicios } = await res.json();
+      const el = document.getElementById('svcList');
+      let html = '';
+      for (const s of servicios) {
+        const cRes = await fetch('/api/servicios/' + s.slug, { headers: H });
+        const { cards } = await cRes.json();
+        html += `
+          <div class="svc-item">
+            <div class="svc-item__header">
+              <div class="svc-item__icon">${s.icono ? `<img src="${s.icono}" />` : ''}</div>
+              <div class="svc-item__info">
+                <div class="svc-item__name">${s.nombre}</div>
+                <div class="svc-item__slug">/${s.slug}</div>
+              </div>
+              <div class="svc-item__actions">
+                <button class="btn-sm btn-edit" onclick="editSvc(${s.id})">Editar</button>
+                <button class="btn-sm btn-primary" onclick="addCard(${s.id})" style="padding:8px 14px;font-size:12px;">+ Card</button>
+              </div>
+            </div>
+            <div class="cards-list">
+              ${cards.map(c => `
+                <div class="card-item">
+                  ${c.imagen ? `<img src="${c.imagen}" />` : ''}
+                  <span>${c.label}</span>
+                  <div class="card-item__actions">
+                    <button class="btn-edit" onclick="editCard(${c.id})">✏️</button>
+                    <button class="btn-delete" onclick="delCard(${c.id})">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+              ${cards.length === 0 ? '<span style="color:#999;font-size:12px;">Sin cards</span>' : ''}
+            </div>
+          </div>`;
+      }
+      el.innerHTML = html || '<p style="text-align:center;color:#999;">No hay servicios.</p>';
+    }
+
+    document.getElementById('btnNewSvc').addEventListener('click', () => {
+      document.getElementById('svcModalTitle').textContent = 'Nuevo Servicio';
+      document.getElementById('svcForm').reset(); document.getElementById('svcId').value = '';
+      document.getElementById('svcModal').classList.add('open');
+    });
+
+    async function editSvc(id) {
+      const res = await fetch('/api/servicios/id/' + id, { headers: H });
+      const { servicio: s } = await res.json();
+      document.getElementById('svcModalTitle').textContent = 'Editar Servicio';
+      document.getElementById('svcId').value = s.id;
+      document.getElementById('sNombre').value = s.nombre;
+      document.getElementById('sSlug').value = s.slug;
+      document.getElementById('sLabel').value = s.label || '';
+      document.getElementById('sTitulo').value = s.titulo;
+      document.getElementById('sDesc').value = s.descripcion || '';
+      document.getElementById('sIcono').value = s.icono || '';
+      document.getElementById('sPortada').value = s.portada || '';
+      document.getElementById('svcModal').classList.add('open');
+    }
+
+    document.getElementById('svcForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('svcId').value;
+      const body = { nombre: document.getElementById('sNombre').value, slug: document.getElementById('sSlug').value, label: document.getElementById('sLabel').value, titulo: document.getElementById('sTitulo').value, descripcion: document.getElementById('sDesc').value, icono: document.getElementById('sIcono').value, portada: document.getElementById('sPortada').value };
+      const res = await fetch(id ? '/api/servicios/' + id : '/api/servicios', { method: id ? 'PUT' : 'POST', headers: H, body: JSON.stringify(body) });
+      if (res.ok) { document.getElementById('svcModal').classList.remove('open'); load(); }
+      else { const d = await res.json(); document.getElementById('svcError').textContent = d.error; document.getElementById('svcError').style.display = 'block'; }
+    });
+
+    function addCard(svcId) {
+      document.getElementById('cardModalTitle').textContent = 'Nueva Card';
+      document.getElementById('cardForm').reset(); document.getElementById('cardId').value = '';
+      document.getElementById('cardSvcId').value = svcId;
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    async function editCard(id) {
+      const res = await fetch('/api/servicios/id/0', { headers: H }); // need card data
+      // Fetch all services to find the card
+      const allRes = await fetch('/api/servicios/all', { headers: H });
+      const { servicios } = await allRes.json();
+      for (const s of servicios) {
+        const cRes = await fetch('/api/servicios/' + s.slug);
+        const { cards } = await cRes.json();
+        const card = cards.find(c => c.id === id);
+        if (card) {
+          document.getElementById('cardModalTitle').textContent = 'Editar Card';
+          document.getElementById('cardId').value = card.id;
+          document.getElementById('cardSvcId').value = s.id;
+          document.getElementById('cLabel').value = card.label;
+          document.getElementById('cImagen').value = card.imagen || '';
+          document.getElementById('cTooltip').value = card.tooltip || '';
+          document.getElementById('cardModal').classList.add('open');
+          return;
+        }
+      }
+    }
+
+    async function delCard(id) {
+      if (!confirm('¿Eliminar esta card?')) return;
+      await fetch('/api/servicios/cards/' + id, { method: 'DELETE', headers: H });
+      load();
+    }
+
+    document.getElementById('cardForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cardId = document.getElementById('cardId').value;
+      const svcId = document.getElementById('cardSvcId').value;
+      const body = { label: document.getElementById('cLabel').value, imagen: document.getElementById('cImagen').value, tooltip: document.getElementById('cTooltip').value };
+      const url = cardId ? '/api/servicios/cards/' + cardId : '/api/servicios/' + svcId + '/cards';
+      const method = cardId ? 'PUT' : 'POST';
+      const res = await fetch(url, { method, headers: H, body: JSON.stringify(body) });
+      if (res.ok) { document.getElementById('cardModal').classList.remove('open'); load(); }
+    });
+  </script>
+</body>
+</html>

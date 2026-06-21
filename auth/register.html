@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear Cuenta – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .auth-page { display: flex; min-height: 100vh; }
+    .auth-page__left {
+      flex: 0 0 420px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #2DB87A 0%, #1C4E82 100%); color: #fff; padding: 60px;
+    }
+    .auth-page__left img { width: 100px; margin-bottom: 24px; }
+    .auth-page__left h2 { font-family: 'Merriweather', serif; font-size: 22px; margin-bottom: 8px; }
+    .auth-page__left p { font-size: 13px; opacity: 0.8; text-align: center; max-width: 280px; line-height: 1.6; }
+    .auth-page__right {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #f8fefc; padding: 60px;
+    }
+    .auth-form { width: 100%; max-width: 400px; }
+    .auth-form h1 { font-family: 'Merriweather', serif; font-size: 28px; color: #1a1a1a; margin-bottom: 8px; }
+    .auth-form p.subtitle { font-size: 14px; color: #666; margin-bottom: 32px; }
+    .auth-form label {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+      color: #444; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .auth-form input[type="email"],
+    .auth-form input[type="password"],
+    .auth-form input[type="text"] {
+      width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: 10px;
+      font-size: 15px; font-family: 'Montserrat', sans-serif; margin-bottom: 20px;
+      transition: border-color 0.2s; box-sizing: border-box; background: #fff;
+    }
+    .auth-form input:focus { outline: none; border-color: #2DB87A; }
+    .auth-form__submit {
+      width: 100%; padding: 16px; background: #2DB87A; color: #fff; border: none; border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: background 0.2s; margin-top: 8px;
+    }
+    .auth-form__submit:hover { background: #249e66; }
+    .auth-form__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-form__error {
+      background: #fef2f2; color: #dc2626; padding: 12px 16px; border-radius: 8px;
+      font-size: 13px; margin-bottom: 20px; display: none;
+    }
+    .auth-form__success {
+      background: #f0fdf4; color: #16a34a; padding: 12px 16px; border-radius: 8px;
+      font-size: 13px; margin-bottom: 20px; display: none;
+    }
+    .auth-form__links { margin-top: 24px; text-align: center; font-size: 13px; color: #666; }
+    .auth-form__links a { color: #1C4E82; font-weight: 600; text-decoration: none; }
+    .auth-form__links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-page__left">
+      <img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" />
+      <h2>Consultores LUSAN</h2>
+      <p>Crea tu cuenta para acceder a contenido exclusivo y recursos</p>
+    </div>
+    <div class="auth-page__right">
+      <form class="auth-form" id="registerForm">
+        <h1>Crear Cuenta</h1>
+        <p class="subtitle">Regístrate para comenzar</p>
+
+        <div class="auth-form__error" id="errorMsg"></div>
+        <div class="auth-form__success" id="successMsg"></div>
+
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required />
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6" />
+
+        <label for="password2">Confirmar contraseña</label>
+        <input type="password" id="password2" name="password2" placeholder="Repite tu contraseña" required />
+
+        <button type="submit" class="auth-form__submit" id="submitBtn">Crear Cuenta</button>
+
+        <div class="auth-form__links">
+          <p>¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+          <p style="margin-top:8px;"><a href="gateway.html">← Volver</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errorDiv = document.getElementById('errorMsg');
+      const successDiv = document.getElementById('successMsg');
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+
+      const password = document.getElementById('password').value;
+      const password2 = document.getElementById('password2').value;
+
+      if (password !== password2) {
+        errorDiv.textContent = 'Las contraseñas no coinciden';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creando cuenta...';
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: document.getElementById('nombre').value,
+            email: document.getElementById('email').value,
+            password: password
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Error al crear cuenta');
+        }
+
+        localStorage.setItem('lusan_token', data.token);
+        localStorage.setItem('lusan_user', JSON.stringify(data.user));
+
+        successDiv.textContent = 'Cuenta creada exitosamente. Redirigiendo...';
+        successDiv.style.display = 'block';
+
+        setTimeout(() => {
+          window.location.href = '../index.html';
+        }, 1500);
+      } catch (err) {
+        errorDiv.textContent = err.message;
+        errorDiv.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Crear Cuenta';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios – LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper"><nav class="navbar">
+    <div class="navbar__logo">
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="../index.html">INICIO</a></li>
+      <li>
+        <span>NOSOTROS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../nosotros/quienes-somos.html">¿Quiénes somos?</a></li>
+          <li><a href="../nosotros/mision.html">Misión</a></li>
+          <li><a href="../nosotros/vision.html">Visión</a></li>
+        </ul>
+      </li>
+      <li><a href="../blog/index.html">BLOG</a></li>
+      <li>
+        <span>SERVICIOS ▾</span>
+        <ul class="dropdown" id="svcDropdown"></ul>
+      </li>
+      <li><a href="../skol/index.html">SKÖL</a></li>
+      <li><a href="../contactenos/index.html">CONTÁCTENOS</a></li>
+    </ul>
+  </nav></div>
+
+  <div class="service-layout">
+    <aside class="service-sidebar" id="serviceSidebar"></aside>
+    <div class="service-content" id="serviceContent">
+      <div style="text-align:center;padding:120px 40px;color:#999;">Cargando servicio...</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
+    <div class="footer__links">
+      <a href="../nosotros/quienes-somos.html">Nosotros</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="ver.html">Servicios</a>
+      <a href="../skol/index.html">Sköl</a>
+      <a href="../contactenos/index.html">Contáctenos</a>
+    </div>
+    <span class="footer__copy">&copy; 2024 Consultores Lusan. Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    const slug = new URLSearchParams(window.location.search).get('s');
+
+    async function loadService() {
+      const allRes = await fetch('/api/servicios');
+      const { servicios } = await allRes.json();
+
+      // Build sidebar
+      const sidebar = document.getElementById('serviceSidebar');
+      const dropdown = document.getElementById('svcDropdown');
+      servicios.forEach(s => {
+        const a = document.createElement('a');
+        a.href = 'ver.html?s=' + s.slug;
+        a.textContent = s.nombre;
+        if (s.slug === slug) a.classList.add('active');
+        sidebar.appendChild(a);
+
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="ver.html?s=${s.slug}">${s.nombre}</a>`;
+        dropdown.appendChild(li);
+      });
+
+      if (!slug && servicios.length > 0) {
+        window.location.href = 'ver.html?s=' + servicios[0].slug;
+        return;
+      }
+
+      const res = await fetch('/api/servicios/' + slug);
+      if (!res.ok) {
+        document.getElementById('serviceContent').innerHTML = '<p style="text-align:center;padding:120px;color:#999;">Servicio no encontrado.</p>';
+        return;
+      }
+
+      const { servicio, cards } = await res.json();
+      document.title = servicio.nombre + ' – LUSAN';
+
+      const cardsHtml = cards.map(c => `
+        <div class="card${c.tooltip ? '' : ''}">
+          <div class="card__image">
+            <img src="${c.imagen || ''}" alt="${c.label}" />
+          </div>
+          <p class="card__label">${c.label}</p>
+          ${c.tooltip ? `
+            <div class="card__tooltip">
+              <p>${c.tooltip}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('serviceContent').innerHTML = `
+        <section class="page-header page-header--service" style="background-image: url('${servicio.portada || ''}');">
+          <div class="page-header__inner">
+            <div class="service-icon">
+              <img src="${servicio.icono || ''}" alt="${servicio.nombre}" />
+            </div>
+            <div class="service-text-block">
+              <span class="page-header__service-label">${servicio.label || servicio.nombre}</span>
+              <h1 class="page-header__title">${servicio.titulo}</h1>
+              <p class="page-header__text">${servicio.descripcion || ''}</p>
+            </div>
+          </div>
+          <div class="wave-bottom">
+            <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <path d="M0,70 C360,0 1080,70 1440,20 L1440,70 Z" fill="#ffffff" />
+            </svg>
+          </div>
+        </section>
+        <section class="cards-section">
+          <div class="cards-row">${cardsHtml}</div>
+        </section>
+      `;
+    }
+
+    loadService();
+  </script>
+</body>
+</html>

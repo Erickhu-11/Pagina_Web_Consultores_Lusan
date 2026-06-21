@@ -11,9 +11,7 @@
   <!-- NAVBAR -->
   <div class="navbar-wrapper"><nav class="navbar">
     <div class="navbar__logo">
-      <a href="../index.html">
-        <img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" />
-      </a>
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
     </div>
     <ul class="navbar__links">
       <li><a href="../index.html">INICIO</a></li>
@@ -49,7 +47,7 @@
       El BLOG en soluciones integrales en salud y seguridad laboral diseñadas para crear
       entornos de trabajo seguros, saludables y motivadores.
     </p>
-    <a href="../contactenos/index.html" class="blog-subscribe-btn">
+    <a href="#" class="blog-subscribe-btn" id="subscribeBtnHero">
       <img src="../PNGS/BOTON_Quienes_suscribirme.png" alt="Suscribirme" />
     </a>
     <div class="wave-bottom">
@@ -61,163 +59,41 @@
 
   <!-- BLOG MAIN LAYOUT -->
   <div class="blog-layout">
-
     <!-- POSTS -->
-    <div class="blog-posts">
-
-      <article class="blog-post">
-        <div class="blog-post__image">
-          <img src="../PNGS/BLOG_1.png" alt="Riesgos invisibles" />
-        </div>
-        <div class="blog-post__body">
-          <h2 class="blog-post__title">Identificación de riesgos invisibles:<br />El Arte de Anticipar lo Imperceptible</h2>
-          <p class="blog-post__subtitle">El Arte de Anticipar lo Imperceptible</p>
-          <p class="blog-post__excerpt">
-            Los riesgos invisibles son aquellos factores latentes que operan bajo la superficie de la
-            operación diaria. A diferencia de un riesgo evidente (como un incendio o una caída del
-            mercado), estos son insidiosos, acumulativos y suelen estar ligados al comportamiento
-            humano o a la obsolescencia sistémica.
-          </p>
-          <a href="#" class="blog-post__more">Más información</a>
-        </div>
-      </article>
-
-      <article class="blog-post">
-        <div class="blog-post__image">
-          <img src="../PNGS/BLOG_FISIOTERAPIA.png" alt="Fisioterapia laboral" />
-        </div>
-        <div class="blog-post__body">
-          <h2 class="blog-post__title">Fisioterapia en el Entorno Laboral: Prevención y Productividad</h2>
-          <p class="blog-post__excerpt">
-            <strong>La fisioterapia aplicada a la salud ocupacional no se limita al tratamiento</strong>
-            de lesiones; es una herramienta estratégica que busca adaptar el entorno de trabajo a las
-            capacidades del colaborador. Su objetivo principal es la prevención de Trastornos
-            Musculoesqueléticos (TME), que representan una de las principales causas de ausentismo
-            laboral a nivel mundial.
-          </p>
-          <a href="#" class="blog-post__more">Más información</a>
-        </div>
-      </article>
-
-      <article class="blog-post">
-        <div class="blog-post__image">
-          <img src="../PNGS/BLOG_BRIGADAS.png" alt="Brigadas de emergencia" />
-        </div>
-        <div class="blog-post__body">
-          <h2 class="blog-post__title">Brigadas de Emergencia: La Primera Respuesta Operativa</h2>
-          <p class="blog-post__excerpt">
-            <strong>En salud ocupacional, las brigadas son grupos de trabajadores capacitados,</strong>
-            entrenados y organizados para prevenir o actuar ante situaciones de riesgo, emergencia o
-            desastre. Su función es salvaguardar la integridad de las personas, los bienes y la
-            continuidad de la empresa.
-          </p>
-          <a href="#" class="blog-post__more">Más información</a>
-        </div>
-      </article>
-
-      <article class="blog-post">
-        <div class="blog-post__image">
-          <img src="../PNGS/BLOG_CAPACITACIONES.png" alt="Formación y capacitación" />
-        </div>
-        <div class="blog-post__body">
-          <h2 class="blog-post__title">Formación y Capacitación: El Pilar de la Prevención</h2>
-          <p class="blog-post__excerpt">
-            <strong>En salud ocupacional, la capacitación no es un evento aislado,</strong> sino un
-            proceso continuo y planificado que busca modificar actitudes y elevar las competencias de
-            los trabajadores para identificar, evaluar y controlar los riesgos laborales.
-          </p>
-          <a href="#" class="blog-post__more">Más información</a>
-        </div>
-      </article>
-
-      <article class="blog-post">
-        <div class="blog-post__image">
-          <img src="../PNGS/BLOG_AMBIENTE.png" alt="Gestión ambiental" />
-        </div>
-        <div class="blog-post__body">
-          <h2 class="blog-post__title">Gestión Ambiental en Salud Ocupacional: Sostenibilidad y Seguridad</h2>
-          <p class="blog-post__excerpt">
-            La relación entre el entorno laboral y el medio ambiente es intrínseca.
-            <strong>Una gestión integral de salud ocupacional</strong> debe considerar el impacto
-            ambiental de las operaciones, ya que un entorno ecológicamente degradado afecta
-            directamente la salud de los trabajadores y la viabilidad de la empresa a largo plazo.
-          </p>
-          <a href="#" class="blog-post__more">Más información</a>
-        </div>
-      </article>
-
-      <!-- Pagination -->
-      <div class="blog-pagination">
-        <a href="#" class="active">1</a>
-        <a href="#">2</a>
-        <a href="#">3</a>
-        <a href="#">4</a>
-        <a href="#">5</a>
-        <a href="#">6</a>
-        <a href="#">7</a>
-        <a href="#">8</a>
-        <a href="#">9</a>
-        <a href="#">10</a>
-        <a href="#" class="next">Siguiente &gt;&gt;</a>
-      </div>
+    <div class="blog-posts" id="blogPosts">
+      <div style="text-align:center;padding:60px;color:#999;">Cargando publicaciones...</div>
     </div>
 
     <!-- SIDEBAR -->
     <aside class="blog-sidebar">
       <div class="blog-sidebar__search">
-        <input type="text" placeholder="Buscar archivos" />
-        <button>&#128269;</button>
+        <input type="text" placeholder="Buscar publicaciones..." id="searchInput" />
+        <button id="searchBtn">🔍</button>
       </div>
 
       <div class="blog-sidebar__box">
         <h4>Archivos del blog</h4>
-        <div class="blog-sidebar__years">
-          <a href="#">2026</a>
-          <a href="#">2025</a>
-          <a href="#">2024</a>
-          <a href="#">2023</a>
-          <a href="#">2022</a>
-          <a href="#">2021</a>
-          <a href="#">2020</a>
-          <a href="#">2019</a>
-        </div>
+        <div class="blog-sidebar__years" id="yearsList"></div>
+      </div>
+
+      <div class="blog-sidebar__box">
+        <h4 style="color:var(--green);">Suscríbete al Blog</h4>
+        <p style="font-size:12px;color:#666;margin-bottom:12px;">Recibe las nuevas publicaciones en tu correo.</p>
+        <input type="email" id="subEmail" placeholder="Tu correo electrónico" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;box-sizing:border-box;margin-bottom:8px;" />
+        <button id="subscribeBtn" style="width:100%;padding:10px;background:#2DB87A;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">Suscribirme</button>
+        <p id="subMsg" style="font-size:12px;margin-top:8px;display:none;"></p>
       </div>
 
       <div class="blog-sidebar__box">
         <h4 style="color:var(--green);">Los más leídos</h4>
-        <div style="margin-bottom:16px;">
-          <p class="blog-sidebar__featured-title">Riesgos en el Entorno Laboral</p>
-          <p class="blog-sidebar__featured-excerpt">Existen diferentes categorías de factores que pueden afectar a una persona mientras realiza su trabajo.</p>
-          <a href="#" class="blog-sidebar__featured-more">Más información</a>
-        </div>
-        <hr style="border:none; border-top:1px solid #eee; margin:16px 0;" />
-        <div>
-          <p class="blog-sidebar__featured-title">Medidas de Prevención y Control</p>
-          <p class="blog-sidebar__featured-excerpt">Para mitigar estos riesgos, las organizaciones suelen implementar estrategias.</p>
-          <a href="#" class="blog-sidebar__featured-more">Más información</a>
-        </div>
-      </div>
-
-      <div class="blog-sidebar__box">
-        <h4 style="color:var(--green);">Por temas</h4>
-        <div class="blog-sidebar__categories">
-          <a href="#">Cursos y capacitaciones</a>
-          <a href="#">Gestión preventiva</a>
-          <a href="#">Programa de emergencias</a>
-          <a href="#">Gestión ambiental</a>
-          <a href="#">Operaciones de alto riesgo</a>
-          <a href="#">Ergonomía</a>
-          <a href="#">Operación de máquinas</a>
-        </div>
+        <div id="popularPosts"></div>
       </div>
     </aside>
   </div>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer__logo">
-      <img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" />
-    </div>
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
     <div class="footer__links">
       <a href="../nosotros/quienes-somos.html">Nosotros</a>
       <a href="index.html">Blog</a>
@@ -229,5 +105,124 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    let currentPage = 1;
+    let currentSearch = '';
+    let currentYear = '';
+
+    async function loadPosts() {
+      const params = new URLSearchParams({ page: currentPage, limit: 10 });
+      if (currentSearch) params.set('search', currentSearch);
+      if (currentYear) params.set('year', currentYear);
+
+      const res = await fetch('/api/posts?' + params);
+      const data = await res.json();
+      const container = document.getElementById('blogPosts');
+
+      if (!data.posts || data.posts.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:60px;color:#999;">No se encontraron publicaciones.</div>';
+        return;
+      }
+
+      let html = data.posts.map(p => `
+        <article class="blog-post">
+          <div class="blog-post__image">
+            <img src="${p.imagen_principal || '../PNGS/BLOG_1.png'}" alt="${p.titulo}" />
+          </div>
+          <div class="blog-post__body">
+            <h2 class="blog-post__title">${p.titulo}</h2>
+            <p class="blog-post__excerpt">${p.descripcion || ''}</p>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:8px;">
+              <span style="font-size:12px;color:#999;">📅 ${new Date(p.created_at).toLocaleDateString('es-CR', { year:'numeric', month:'long', day:'numeric' })}</span>
+              <span style="font-size:12px;color:#999;">✍️ ${p.autor_nombre || ''}</span>
+            </div>
+            <a href="post.html?id=${p.id}" class="blog-post__more">Más información</a>
+          </div>
+        </article>
+      `).join('');
+
+      if (data.pagination.pages > 1) {
+        html += '<div class="blog-pagination">';
+        for (let i = 1; i <= data.pagination.pages; i++) {
+          html += `<a href="#" class="${i === data.pagination.page ? 'active' : ''}" onclick="goPage(${i});return false;">${i}</a>`;
+        }
+        if (data.pagination.page < data.pagination.pages) {
+          html += `<a href="#" class="next" onclick="goPage(${data.pagination.page + 1});return false;">Siguiente &gt;&gt;</a>`;
+        }
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function goPage(p) { currentPage = p; loadPosts(); window.scrollTo(0, 300); }
+
+    async function loadYears() {
+      const res = await fetch('/api/posts/years');
+      const data = await res.json();
+      const container = document.getElementById('yearsList');
+      container.innerHTML = data.years.map(y =>
+        `<a href="#" onclick="filterYear('${y}');return false;" style="${currentYear === y ? 'font-weight:800;color:#1C4E82;' : ''}">${y}</a>`
+      ).join('');
+    }
+
+    function filterYear(y) {
+      currentYear = currentYear === y ? '' : y;
+      currentPage = 1;
+      loadPosts();
+      loadYears();
+    }
+
+    async function loadPopular() {
+      const res = await fetch('/api/posts?limit=3');
+      const data = await res.json();
+      const container = document.getElementById('popularPosts');
+      container.innerHTML = data.posts.map((p, i) => `
+        <div style="${i > 0 ? 'border-top:1px solid #eee;padding-top:16px;margin-top:16px;' : ''}">
+          <p class="blog-sidebar__featured-title">${p.titulo}</p>
+          <p class="blog-sidebar__featured-excerpt">${(p.descripcion || '').substring(0, 100)}...</p>
+          <a href="post.html?id=${p.id}" class="blog-sidebar__featured-more">Más información</a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      currentSearch = document.getElementById('searchInput').value;
+      currentPage = 1;
+      loadPosts();
+    });
+
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') { document.getElementById('searchBtn').click(); }
+    });
+
+    document.getElementById('subscribeBtn').addEventListener('click', async () => {
+      const email = document.getElementById('subEmail').value;
+      const msg = document.getElementById('subMsg');
+      if (!email) { msg.textContent = 'Ingresa tu correo'; msg.style.color = '#dc2626'; msg.style.display = 'block'; return; }
+
+      const res = await fetch('/api/subscribers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      msg.textContent = data.message || data.error;
+      msg.style.color = res.ok ? '#16a34a' : '#dc2626';
+      msg.style.display = 'block';
+      if (res.ok) document.getElementById('subEmail').value = '';
+    });
+
+    document.getElementById('subscribeBtnHero').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('subEmail').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('subEmail').focus();
+    });
+
+    loadPosts();
+    loadYears();
+    loadPopular();
+  </script>
 </body>
 </html>
