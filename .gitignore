@@ -22,6 +22,14 @@ node_modules/
 
 # Database
 database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# Uploads (user-uploaded files)
+uploads/
+
+# Environment secrets
+.env
 
 # Editor
 .vscode/settings.json

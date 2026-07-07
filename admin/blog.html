@@ -91,6 +91,7 @@
   <script>
     const token = localStorage.getItem('lusan_token');
     const headers = { 'Authorization': 'Bearer ' + token };
+    let allPosts = [];
 
     (async () => {
       const user = requireAuth();
@@ -106,17 +107,26 @@
       loadPosts();
     })();
 
+    document.getElementById('postsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-delete[data-post-id]');
+      if (!btn) return;
+      const id = parseInt(btn.dataset.postId);
+      const post = allPosts.find(p => p.id === id);
+      deletePost(id, post ? post.titulo : 'esta publicación');
+    });
+
     async function loadPosts() {
       const res = await fetch('/api/posts/all', { headers });
       const data = await res.json();
       const container = document.getElementById('postsList');
+      allPosts = data.posts || [];
 
-      if (!data.posts || data.posts.length === 0) {
+      if (allPosts.length === 0) {
         container.innerHTML = '<div class="empty-state"><h3>No hay publicaciones</h3><p>Crea tu primera publicación con el botón de arriba.</p></div>';
         return;
       }
 
-      container.innerHTML = data.posts.map(p => `
+      container.innerHTML = allPosts.map(p => `
         <div class="post-row">
           <div class="post-row__img">
             ${p.imagen_principal ? `<img src="${p.imagen_principal}" alt="" />` : ''}
@@ -132,7 +142,7 @@
           </div>
           <div class="post-row__actions">
             <a href="blog-editor.html?id=${p.id}" class="btn-sm btn-edit">Editar</a>
-            <button class="btn-sm btn-delete" onclick="deletePost(${p.id}, '${p.titulo.replace(/'/g, "\\'")}')">Eliminar</button>
+            <button class="btn-sm btn-delete" data-post-id="${p.id}">Eliminar</button>
           </div>
         </div>
       `).join('');

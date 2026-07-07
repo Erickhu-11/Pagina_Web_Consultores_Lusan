@@ -160,10 +160,23 @@
 
       try {
         const token = localStorage.getItem('lusan_token');
+        const authHeaders = { 'Authorization': 'Bearer ' + token };
+
+        const [blogRes, skolRes] = await Promise.all([
+          fetch('/api/posts/all', { headers: authHeaders }),
+          fetch('/api/skol/all', { headers: authHeaders })
+        ]);
+        if (blogRes.ok) {
+          const d = await blogRes.json();
+          document.getElementById('statBlog').textContent = d.posts.length;
+        }
+        if (skolRes.ok) {
+          const d = await skolRes.json();
+          document.getElementById('statCourses').textContent = d.courses.length;
+        }
+
         if (user.role === 'administrador') {
-          const res = await fetch('/api/users', {
-            headers: { 'Authorization': 'Bearer ' + token }
-          });
+          const res = await fetch('/api/users', { headers: authHeaders });
           if (res.ok) {
             const data = await res.json();
             document.getElementById('statUsers').textContent = data.users.length;

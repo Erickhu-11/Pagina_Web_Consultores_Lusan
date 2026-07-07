@@ -60,6 +60,7 @@
   <script>
     const token = localStorage.getItem('lusan_token');
     const H = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+    let allCoursesList = [];
 
     (async () => {
       const user = requireAuth();
@@ -72,9 +73,21 @@
       load();
     })();
 
+    document.getElementById('courseList').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.btn-edit[data-course-id]');
+      const delBtn = e.target.closest('.btn-delete[data-course-id]');
+      if (editBtn) edit(parseInt(editBtn.dataset.courseId));
+      if (delBtn) {
+        const id = parseInt(delBtn.dataset.courseId);
+        const c = allCoursesList.find(x => x.id === id);
+        del(id, c ? c.nombre : 'este curso');
+      }
+    });
+
     async function load() {
       const res = await fetch('/api/skol/all', { headers: H });
       const { courses } = await res.json();
+      allCoursesList = courses || [];
       const el = document.getElementById('courseList');
       el.innerHTML = courses.map(c => `
         <div class="course-row">
@@ -87,8 +100,8 @@
             </div>
           </div>
           <div class="course-row__actions">
-            <button class="btn-sm btn-edit" onclick="edit(${c.id})">Editar</button>
-            <button class="btn-sm btn-delete" onclick="del(${c.id},'${c.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
+            <button class="btn-sm btn-edit" data-course-id="${c.id}">Editar</button>
+            <button class="btn-sm btn-delete" data-course-id="${c.id}">Eliminar</button>
           </div>
         </div>
       `).join('') || '<p style="text-align:center;color:#999;padding:60px;">No hay cursos.</p>';

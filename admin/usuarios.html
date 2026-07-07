@@ -187,13 +187,27 @@
       loadUsers();
     })();
 
+    let allUsers = [];
+
+    document.getElementById('usersBody').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.btn-edit[data-user-id]');
+      const delBtn = e.target.closest('.btn-delete[data-user-id]');
+      if (editBtn) editUser(parseInt(editBtn.dataset.userId));
+      if (delBtn) {
+        const id = parseInt(delBtn.dataset.userId);
+        const u = allUsers.find(x => x.id === id);
+        deleteUser(id, u ? u.nombre : 'este usuario');
+      }
+    });
+
     async function loadUsers() {
       const res = await fetch('/api/users', { headers });
       const data = await res.json();
+      allUsers = data.users || [];
       const tbody = document.getElementById('usersBody');
       tbody.innerHTML = '';
 
-      data.users.forEach(u => {
+      allUsers.forEach(u => {
         const roleClass = u.role === 'administrador' ? 'role-tag--admin' : u.role === 'trabajador' ? 'role-tag--trabajador' : 'role-tag--usuario';
         const row = document.createElement('tr');
         row.innerHTML = `
@@ -204,19 +218,16 @@
           <td><span class="${u.active ? 'status-active' : 'status-inactive'}">${u.active ? 'Activo' : 'Inactivo'}</span></td>
           <td>${new Date(u.created_at).toLocaleDateString('es-CR')}</td>
           <td>
-            <button class="btn-sm btn-edit" onclick="editUser(${u.id})">Editar</button>
-            <button class="btn-sm btn-delete" onclick="deleteUser(${u.id}, '${u.nombre}')">Eliminar</button>
+            <button class="btn-sm btn-edit" data-user-id="${u.id}">Editar</button>
+            <button class="btn-sm btn-delete" data-user-id="${u.id}">Eliminar</button>
           </td>
         `;
         tbody.appendChild(row);
       });
     }
 
-    let allUsers = [];
     async function editUser(id) {
-      const res = await fetch('/api/users', { headers });
-      const data = await res.json();
-      const u = data.users.find(x => x.id === id);
+      const u = allUsers.find(x => x.id === id);
       if (!u) return;
 
       document.getElementById('modalTitle').textContent = 'Editar Usuario';

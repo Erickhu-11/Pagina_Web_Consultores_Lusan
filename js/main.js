@@ -42,18 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* --- Blog subscribe modal placeholder --- */
-  const subscribeBtn = document.querySelector('.blog-subscribe-btn');
-  if (subscribeBtn) {
-    subscribeBtn.addEventListener('click', () => {
-      alert('¡Gracias por su interés! Próximamente habilitaremos la suscripción al blog.');
-    });
-  }
+  /* --- Dynamic copyright year --- */
+  document.querySelectorAll('.footer__copy').forEach(el => {
+    el.innerHTML = el.innerHTML.replace(/\d{4}/, new Date().getFullYear());
+  });
 
   /* --- Contact form validation & submit --- */
   const contactForm = document.querySelector('.contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const captchaInput = contactForm.querySelector('.captcha-answer');
@@ -72,8 +69,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      alert('¡Mensaje enviado! Nos pondremos en contacto con usted pronto. Sería un gusto atenderle.');
-      contactForm.reset();
+      const nombre = contactForm.querySelector('#nombre').value.trim();
+      const email = contactForm.querySelector('#email').value.trim();
+      const mensaje = contactForm.querySelector('#mensaje').value.trim();
+
+      if (!nombre || !email || !mensaje) {
+        alert('Por favor complete todos los campos.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, email, mensaje })
+        });
+        const data = await res.json();
+        alert(data.message || data.error || 'Error al enviar el mensaje.');
+        if (res.ok) contactForm.reset();
+      } catch {
+        alert('Error al enviar el mensaje. Por favor intente de nuevo.');
+      }
     });
 
     /* Generate random captcha numbers */

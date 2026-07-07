@@ -83,6 +83,15 @@ db.exec(`
     orden INTEGER DEFAULT 0,
     FOREIGN KEY (servicio_id) REFERENCES servicios(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS contact_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    email TEXT NOT NULL,
+    mensaje TEXT NOT NULL,
+    leido INTEGER NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 try { db.exec('CREATE INDEX IF NOT EXISTS idx_posts_created ON blog_posts(created_at)'); } catch(e) {}

@@ -18,7 +18,8 @@ const upload = multer({ storage, limits: { fileSize: 10 * 1024 * 1024 } });
 
 router.get('/', (req, res) => {
   const { search, year, page = 1, limit = 10 } = req.query;
-  const offset = (parseInt(page) - 1) * parseInt(limit);
+  const safeLimit = Math.min(parseInt(limit) || 10, 100);
+  const offset = (parseInt(page) - 1) * safeLimit;
 
   let where = 'WHERE p.published = 1';
   const params = [];
@@ -44,15 +45,15 @@ router.get('/', (req, res) => {
     ${where}
     ORDER BY p.created_at DESC
     LIMIT ? OFFSET ?
-  `).all(...params, parseInt(limit), offset);
+  `).all(...params, safeLimit, offset);
 
   res.json({
     posts,
     pagination: {
       total,
       page: parseInt(page),
-      limit: parseInt(limit),
-      pages: Math.ceil(total / parseInt(limit))
+      limit: safeLimit,
+      pages: Math.ceil(total / safeLimit)
     }
   });
 });

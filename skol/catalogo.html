@@ -83,7 +83,7 @@
       courses.forEach((c, i) => {
         const link = document.createElement('a');
         link.href = '#';
-        link.textContent = '-' + c.nombre;
+        link.textContent = c.nombre;
         link.dataset.idx = i;
         if (i === 0) link.classList.add('active');
         link.addEventListener('click', (e) => {
