@@ -34,3 +34,10 @@ uploads/
 # Editor
 .vscode/settings.json
 *.log
+
+# GitHub Actions self-hosted runner (contiene credenciales, nunca subir)
+actions-runner/
+
+# Archivos comprimidos de respaldo
+*.zip
+*.rar

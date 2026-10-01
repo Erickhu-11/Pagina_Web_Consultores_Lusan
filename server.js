@@ -32,7 +32,9 @@ app.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date().
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-app.use(express.static(path.join(__dirname), {
+// Solo se sirve la carpeta public/ — el código del servidor y la base de datos quedan privados
+const publicDir = path.join(__dirname, 'public');
+app.use(express.static(publicDir, {
   extensions: ['html'],
   index: 'index.html'
 }));
@@ -41,7 +43,7 @@ app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ error: 'Ruta no encontrada' });
   }
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(publicDir, 'index.html'));
 });
 
 app.listen(PORT, () => {
