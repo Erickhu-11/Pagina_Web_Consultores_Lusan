@@ -109,7 +109,7 @@ if ($GLOBALS['__config'] === null) {
 
 set_exception_handler(function (Throwable $e) use ($errorKey) {
     error_log('[API] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-    $body = [$errorKey => 'Error interno del servidor'];
+    $body = [$errorKey => str_starts_with($e->getMessage(), 'Configuración incompleta') ? $e->getMessage() : 'Error interno del servidor'];
     if (config('debug')) {
         $body['detail'] = $e->getMessage();
     }

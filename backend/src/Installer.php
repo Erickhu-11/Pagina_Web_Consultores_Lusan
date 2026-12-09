@@ -9,6 +9,15 @@ final class Installer
 {
     private const VERSION = '1';
 
+    /** Contraseñas de ejemplo que nunca deben usarse para crear un administrador real. */
+    private static function checkPassword(string $who, ?string $password): void
+    {
+        $p = (string)$password;
+        if (strlen($p) < 8 || preg_match('/^(cambiar|escribir)/i', $p)) {
+            throw new RuntimeException("Configuración incompleta: escriba en config.php una contraseña real (mínimo 8 caracteres) para $who.");
+        }
+    }
+
     public static function ensure(): void
     {
         $flag = BACKEND_DIR . '/storage/installed-v' . self::VERSION;
@@ -44,6 +53,7 @@ final class Installer
     {
         $admin = config('lusan_admin');
         if (!Db::one("SELECT id FROM users WHERE role = 'administrador'")) {
+            self::checkPassword('lusan_admin', $admin['password'] ?? null);
             Db::run(
                 'INSERT IGNORE INTO users (nombre, email, password_hash, role) VALUES (?, ?, ?, ?)',
                 [$admin['nombre'], $admin['email'], password_hash($admin['password'], PASSWORD_BCRYPT, ['cost' => 12]), 'administrador']
@@ -105,6 +115,7 @@ final class Installer
 
         $admin = config('sibo_admin');
         if (!Db::one('SELECT id FROM usuarios WHERE id = ?', ['admin-lusan-seed-id'])) {
+            self::checkPassword('sibo_admin', $admin['password'] ?? null);
             Db::run(
                 'INSERT INTO usuarios (id, rol_id, empresa_contratista_id, nombre_completo, correo, password_hash) VALUES (?, ?, NULL, ?, ?, ?)',
                 ['admin-lusan-seed-id', 'rol-admin-lusan', $admin['nombre'], $admin['correo'], password_hash($admin['password'], PASSWORD_BCRYPT, ['cost' => 12])]
