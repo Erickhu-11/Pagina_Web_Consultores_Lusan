@@ -18,10 +18,11 @@ return [
         'password' => 'cambiar-clave-de-la-base-de-datos',
     ],
 
-    // --- Seguridad: usá textos largos y aleatorios (mínimo 32 caracteres) ---
-    'jwt_secret'               => 'cambiar-clave-jwt-lusan',
-    'sibo_jwt_secret'          => 'cambiar-clave-jwt-sibo',
-    'sibo_jwt_refresh_secret'  => 'cambiar-clave-refresh-sibo',
+    // --- Claves de los tokens de sesión ---
+    // Dejalas vacías: el servidor genera unas al azar la primera vez y las guarda en storage/secrets.php
+    'jwt_secret'               => '',
+    'sibo_jwt_secret'          => '',
+    'sibo_jwt_refresh_secret'  => '',
 
     // --- Administradores que se crean la primera vez (si no existen) ---
     'lusan_admin' => [
@@ -44,9 +45,9 @@ return [
     // SMTP (recomendado). Si 'host' queda vacío se usa el correo del servidor (mail() de PHP).
     // Datos en cPanel → Cuentas de correo electrónico → "Connect Devices" del buzón.
     'smtp' => [
-        'host' => '',            // ej: mail.ehslusan.com
-        'port' => 465,           // 465 (SSL) o 587 (TLS)
-        'user' => '',            // ej: contacto@ehslusan.com
+        'host' => 'mail.ehslusan.com',   // vacío = usar el correo del servidor
+        'port' => 465,                   // 465 (SSL) o 587 (TLS)
+        'user' => 'contacto@ehslusan.com',
         'pass' => '',
     ],
 

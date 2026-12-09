@@ -30,6 +30,56 @@ function config(string $key, $default = null)
     return $GLOBALS['__config'][$key] ?? $default;
 }
 
+/**
+ * Claves JWT: si en config.php quedan vacías (o con el texto "cambiar..."), se generan al azar
+ * una sola vez y se guardan en storage/secrets.php, fuera de la web y fuera de git.
+ */
+function ensure_secrets(): void
+{
+    $keys = ['jwt_secret', 'sibo_jwt_secret', 'sibo_jwt_refresh_secret'];
+    $missing = array_filter($keys, fn($k) => strlen((string)config($k, '')) < 32 || str_starts_with((string)config($k, ''), 'cambiar'));
+    if (!$missing) {
+        return;
+    }
+    $dir = BACKEND_DIR . '/storage';
+    $file = $dir . '/secrets.php';
+    $read = function () use ($file): array {
+        $data = is_file($file) ? (include $file) : [];
+        return is_array($data) ? $data : [];
+    };
+    $stored = $read();
+    if (array_diff($missing, array_keys(array_filter($stored)))) {
+        // Generar solo una vez aunque lleguen varias peticiones a la vez
+        if (!is_dir($dir)) {
+            mkdir($dir, 0700, true);
+        }
+        $lock = fopen($dir . '/secrets.lock', 'c');
+        flock($lock, LOCK_EX);
+        try {
+            $stored = $read();
+            foreach ($missing as $k) {
+                if (empty($stored[$k])) {
+                    $stored[$k] = bin2hex(random_bytes(32));
+                }
+            }
+            $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
+            if (file_put_contents($tmp, '<?php return ' . var_export($stored, true) . ";\n") === false || !rename($tmp, $file)) {
+                throw new RuntimeException('No se pudo guardar storage/secrets.php');
+            }
+            @chmod($file, 0600);
+            if (function_exists('opcache_invalidate')) {
+                @opcache_invalidate($file, true);
+            }
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+    foreach ($missing as $k) {
+        $GLOBALS['__config'][$k] = $stored[$k];
+    }
+}
+
 $req = Request::fromGlobals();
 $isSibo = (bool)preg_match('#^/api/sibo(/|$)#', $req->path);
 $errorKey = $isSibo ? 'message' : 'error';
@@ -66,6 +116,7 @@ set_exception_handler(function (Throwable $e) use ($errorKey) {
     respond($body, 500);
 });
 
+ensure_secrets();
 Db::connect(config('db'));
 Installer::ensure();
 

@@ -15,11 +15,20 @@ final class Installer
         if (is_file($flag)) {
             return;
         }
-        self::runSqlFile(BACKEND_DIR . '/sql/lusan.sql');
-        self::runSqlFile(BACKEND_DIR . '/sql/sibo.sql');
-        self::seedLusan();
-        self::seedSibo();
-        @file_put_contents($flag, now_utc() . "\n");
+        // Candado: si llegan varias peticiones a la vez en la primera visita, solo una instala
+        Db::value("SELECT GET_LOCK('lusan_install', 30)");
+        try {
+            if (is_file($flag)) {
+                return;
+            }
+            self::runSqlFile(BACKEND_DIR . '/sql/lusan.sql');
+            self::runSqlFile(BACKEND_DIR . '/sql/sibo.sql');
+            self::seedLusan();
+            self::seedSibo();
+            @file_put_contents($flag, now_utc() . "\n");
+        } finally {
+            Db::value("SELECT RELEASE_LOCK('lusan_install')");
+        }
     }
 
     private static function runSqlFile(string $file): void
@@ -36,7 +45,7 @@ final class Installer
         $admin = config('lusan_admin');
         if (!Db::one("SELECT id FROM users WHERE role = 'administrador'")) {
             Db::run(
-                'INSERT INTO users (nombre, email, password_hash, role) VALUES (?, ?, ?, ?)',
+                'INSERT IGNORE INTO users (nombre, email, password_hash, role) VALUES (?, ?, ?, ?)',
                 [$admin['nombre'], $admin['email'], password_hash($admin['password'], PASSWORD_BCRYPT, ['cost' => 12]), 'administrador']
             );
         }
