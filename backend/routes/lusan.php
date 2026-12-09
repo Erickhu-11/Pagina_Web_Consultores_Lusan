@@ -632,7 +632,7 @@ $router->post('/contact', function (Request $req) {
         'Puede responder directamente a este correo: la respuesta le llegará a ' . $e($email) . '.');
 
     try {
-        Mailer::send((string)config('contact_to', 'erickhdezu@gmail.com'), 'Nuevo mensaje de contacto: ' . $nombre, $html, $email, $nombre);
+        Mailer::send((string)config('contact_to', 'info@ehslusan.com'), 'Nuevo mensaje de contacto: ' . $nombre, $html, $email, $nombre);
         Db::run('UPDATE contact_messages SET correo_enviado = 1 WHERE id = ?', [$id]);
     } catch (Throwable $ex) {
         // El mensaje queda guardado en la base de datos aunque el correo falle
