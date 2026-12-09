@@ -107,16 +107,50 @@ if ($GLOBALS['__config'] === null) {
     respond([$errorKey => 'Falta backend/config.php. Copiá config.example.php y completalo.'], 500);
 }
 
+/** Guarda el error en storage/api-errors.log (sin datos sensibles) para poder diagnosticar en el hosting. */
+function log_api_error(Throwable $e): void
+{
+    $line = sprintf("[%s] %s: %s @ %s:%d | %s %s\n", gmdate('Y-m-d H:i:s'), get_class($e), $e->getMessage(),
+        basename($e->getFile()), $e->getLine(), $_SERVER['REQUEST_METHOD'] ?? '', $_SERVER['REQUEST_URI'] ?? '');
+    error_log('[API] ' . trim($line));
+    @file_put_contents(BACKEND_DIR . '/storage/api-errors.log', $line, FILE_APPEND | LOCK_EX);
+}
+
+/** Traduce errores de configuración frecuentes a un mensaje que ayude a corregirlos. */
+function friendly_error(Throwable $e): ?string
+{
+    $msg = $e->getMessage();
+    if (str_starts_with($msg, 'Configuración incompleta')) {
+        return $msg;
+    }
+    if ($e instanceof PDOException) {
+        if (str_contains($msg, '[1045]') || str_contains($msg, 'Access denied')) {
+            return 'Configuración incompleta: el usuario o la contraseña de la base de datos en config.php no coinciden con los de cPanel.';
+        }
+        if (str_contains($msg, '[1049]') || str_contains($msg, 'Unknown database')) {
+            return 'Configuración incompleta: el nombre de la base de datos en config.php no existe.';
+        }
+        if (str_contains($msg, '[2002]')) {
+            return 'Configuración incompleta: no se pudo conectar al servidor MySQL (revise "host" en config.php).';
+        }
+    }
+    return null;
+}
+
 set_exception_handler(function (Throwable $e) use ($errorKey) {
-    error_log('[API] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-    $body = [$errorKey => str_starts_with($e->getMessage(), 'Configuración incompleta') ? $e->getMessage() : 'Error interno del servidor'];
+    log_api_error($e);
+    $body = [$errorKey => friendly_error($e) ?? 'Error interno del servidor'];
     if (config('debug')) {
         $body['detail'] = $e->getMessage();
     }
     respond($body, 500);
 });
 
-ensure_secrets();
+// Contraseña de la base sin completar
+if (preg_match('/^(ESCRIBIR|cambiar)/i', (string)(config('db', [])['password'] ?? ''))) {
+    respond([$errorKey => 'Configuración incompleta: falta escribir la contraseña de la base de datos en config.php.'], 500);
+}
+
 Db::connect(config('db'));
 Installer::ensure();
 

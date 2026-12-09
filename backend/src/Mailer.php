@@ -16,7 +16,9 @@ final class Mailer
 {
     public static function usesSmtp(): bool
     {
-        return !empty(config('smtp', [])['host']);
+        $smtp = config('smtp', []);
+        // Si la contraseña del buzón quedó sin completar, se usa el correo del servidor
+        return !empty($smtp['host']) && !preg_match('/^(ESCRIBIR|cambiar)/i', (string)($smtp['pass'] ?? ''));
     }
 
     /**
