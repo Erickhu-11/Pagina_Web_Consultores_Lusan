@@ -1,0 +1,343 @@
+{
+ "blog_posts": [
+  {
+   "titulo": "Identificación de riesgos invisibles: El Arte de Anticipar lo Imperceptible",
+   "descripcion": "Los riesgos invisibles son aquellos factores latentes que operan bajo la superficie de la operación diaria.",
+   "contenido": "<p>Los riesgos invisibles son aquellos factores latentes que operan bajo la superficie de la operación diaria. A diferencia de un riesgo evidente, estos son insidiosos, acumulativos y suelen estar ligados al comportamiento humano o a la obsolescencia sistémica.</p><h3>Tipos de riesgos invisibles</h3><ul><li><strong>Riesgos ergonómicos:</strong> Posturas inadecuadas y movimientos repetitivos.</li><li><strong>Riesgos psicosociales:</strong> Estrés laboral, acoso y burnout.</li><li><strong>Riesgos químicos latentes:</strong> Exposición prolongada a sustancias.</li><li><strong>Riesgos sistémicos:</strong> Fallas en procesos y procedimientos obsoletos.</li></ul>",
+   "imagen_principal": "/PNGS/BLOG_1.png",
+   "days_ago": 35
+  },
+  {
+   "titulo": "Fisioterapia en el Entorno Laboral: Prevención y Productividad",
+   "descripcion": "La fisioterapia aplicada a la salud ocupacional es una herramienta estratégica para adaptar el entorno de trabajo.",
+   "contenido": "<p><strong>La fisioterapia aplicada a la salud ocupacional no se limita al tratamiento</strong> de lesiones; es una herramienta estratégica que busca adaptar el entorno de trabajo a las capacidades del colaborador.</p><h3>Beneficios</h3><ul><li>Reducción del ausentismo por lesiones musculoesqueléticas</li><li>Mejora de la productividad y el rendimiento laboral</li><li>Prevención de lesiones crónicas y enfermedades ocupacionales</li></ul>",
+   "imagen_principal": "/PNGS/BLOG_FISIOTERAPIA.png",
+   "days_ago": 28
+  },
+  {
+   "titulo": "Brigadas de Emergencia: La Primera Respuesta Operativa",
+   "descripcion": "Las brigadas son grupos de trabajadores capacitados y organizados para actuar ante emergencias.",
+   "contenido": "<p><strong>En salud ocupacional, las brigadas son grupos de trabajadores capacitados,</strong> entrenados y organizados para prevenir o actuar ante situaciones de riesgo.</p><h3>Tipos de brigadas</h3><ul><li><strong>Brigada de evacuación</strong></li><li><strong>Brigada de primeros auxilios</strong></li><li><strong>Brigada de combate de incendios</strong></li><li><strong>Brigada de búsqueda y rescate</strong></li></ul>",
+   "imagen_principal": "/PNGS/BLOG_BRIGADAS.png",
+   "days_ago": 21
+  },
+  {
+   "titulo": "Formación y Capacitación: El Pilar de la Prevención",
+   "descripcion": "La capacitación es un proceso continuo que eleva las competencias de los trabajadores.",
+   "contenido": "<p><strong>En salud ocupacional, la capacitación no es un evento aislado,</strong> sino un proceso continuo y planificado que busca modificar actitudes y elevar las competencias de los trabajadores.</p><h3>Elementos clave</h3><ul><li>Diagnóstico de necesidades formativas</li><li>Diseño de contenidos adaptados</li><li>Metodologías activas: talleres y simulaciones</li><li>Evaluación del impacto formativo</li></ul>",
+   "imagen_principal": "/PNGS/BLOG_CAPACITACIONES.png",
+   "days_ago": 14
+  },
+  {
+   "titulo": "Gestión Ambiental en Salud Ocupacional: Sostenibilidad y Seguridad",
+   "descripcion": "La relación entre el entorno laboral y el medio ambiente es intrínseca en la gestión integral.",
+   "contenido": "<p>La relación entre el entorno laboral y el medio ambiente es intrínseca. <strong>Una gestión integral de salud ocupacional</strong> debe considerar el impacto ambiental de las operaciones.</p><h3>Aspectos clave</h3><ul><li>Gestión de residuos sólidos y líquidos</li><li>Control de emisiones y calidad del aire</li><li>Uso eficiente de recursos naturales</li><li>Cumplimiento de normativa ambiental</li></ul>",
+   "imagen_principal": "/PNGS/BLOG_AMBIENTE.png",
+   "days_ago": 7
+  }
+ ],
+ "skol_courses": [
+  {
+   "nombre": "Seguridad Industrial",
+   "descripcion": "Curso orientado a la prevención de riesgos en sectores industriales, cubriendo los procedimientos y lineamientos nacionales e internacionales más relevantes.",
+   "objetivos": "Capacitar al participante en la identificación, evaluación y control de riesgos industriales, aplicando marcos normativos nacionales e internacionales vigentes.",
+   "alcance": "Dirigido a profesionales y técnicos en salud ocupacional, producción e ingeniería que buscan fortalecer competencias en gestión de seguridad industrial.",
+   "temario": "[\"Fundamentos de Seguridad Industrial\",\"Identificación de Peligros y Evaluación de Riesgos\",\"Normativa Nacional e Internacional\",\"Equipos de Protección Personal\",\"Investigación de Incidentes\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 0
+  },
+  {
+   "nombre": "Seguridad en el sector servicios",
+   "descripcion": "Formación en prevención de riesgos para call centers, hotelería, oficentros y centros comerciales, adaptada a la dinámica de cada actividad.",
+   "objetivos": "Desarrollar competencias en la identificación y control de riesgos propios del sector servicios, promoviendo ambientes de trabajo seguros y saludables.",
+   "alcance": "Profesionales y encargados de seguridad en empresas de servicios, turismo, comercio y oficinas.",
+   "temario": "[\"Riesgos en el Sector Servicios\",\"Ergonomía en Oficinas y Call Centers\",\"Seguridad en Hotelería y Turismo\",\"Gestión de Emergencias en Comercios\",\"Normativa Aplicable al Sector\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 1
+  },
+  {
+   "nombre": "Sistema Administrativo",
+   "descripcion": "Capacitación para la integración e implementación de estructuras organizativas y sistemas de gestión en salud ocupacional, emergencias y ambiente.",
+   "objetivos": "Formar al participante en el diseño y administración de sistemas de gestión integrados que cumplan con los marcos normativos aplicables.",
+   "alcance": "Encargados de salud ocupacional, coordinadores de seguridad y gerentes de operaciones.",
+   "temario": "[\"Diseño de Sistemas de Gestión\",\"Documentación y Registros\",\"Indicadores de Gestión\",\"Auditorías Internas\",\"Mejora Continua\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 2
+  },
+  {
+   "nombre": "Salud Preventiva",
+   "descripcion": "Programas orientados a la promoción de la salud integral del trabajador y la prevención de enfermedades ocupacionales.",
+   "objetivos": "Sensibilizar y capacitar en estrategias de promoción de la salud laboral, reduciendo el ausentismo y fortaleciendo el bienestar del equipo.",
+   "alcance": "Dirigido a equipos de recursos humanos, médicos de empresa y encargados de salud ocupacional.",
+   "temario": "[\"Promoción de la Salud en el Trabajo\",\"Enfermedades Ocupacionales Frecuentes\",\"Vigilancia de la Salud\",\"Programas de Bienestar Laboral\",\"Normativa en Salud Ocupacional\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 3
+  },
+  {
+   "nombre": "Ergonomía",
+   "descripcion": "Capacitación en identificación y control de riesgos ergonómicos para reducir TME y optimizar el confort y rendimiento del trabajador.",
+   "objetivos": "Aplicar metodologías de evaluación ergonómica para la prevención de trastornos musculoesqueléticos y mejora del diseño del puesto de trabajo.",
+   "alcance": "Profesionales de salud ocupacional, fisioterapeutas, ingenieros industriales y responsables de bienestar laboral.",
+   "temario": "[\"Fundamentos de Ergonomía\",\"Métodos de Evaluación Ergonómica\",\"Diseño del Puesto de Trabajo\",\"Trastornos Musculoesqueléticos\",\"Intervenciones Ergonómicas\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 4
+  },
+  {
+   "nombre": "Operaciones de alto riesgo",
+   "descripcion": "Formación especializada para trabajos en altura, espacios confinados, LOTO, trabajos en caliente y otras actividades de alta peligrosidad.",
+   "objetivos": "Capacitar en los procedimientos de seguridad para actividades críticas y de alto riesgo, aplicando normativa internacional y buenas prácticas.",
+   "alcance": "Trabajadores, supervisores y encargados de seguridad que ejecutan o supervisan tareas de alta peligrosidad.",
+   "temario": "[\"Trabajo en Altura\",\"Espacios Confinados\",\"Control de Energías Peligrosas (LOTO)\",\"Trabajos en Caliente\",\"Permisos de Trabajo Seguro\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 5
+  },
+  {
+   "nombre": "Gestión Ambiental",
+   "descripcion": "Herramienta estratégica para mejorar la competitividad y la eficiencia institucional mediante la aplicación de normativas y políticas responsables.",
+   "objetivos": "Capacitar en evaluación de impactos, diseñar estrategias alineadas con los ODS e implementar sistemas de gestión bajo estándares internacionales.",
+   "alcance": "Profesionales de los sectores público y privado para implementar soluciones sostenibles.",
+   "temario": "[\"Fundamentos de la Gestión Ambiental\",\"Identificación de Aspectos e Impactos\",\"Economía Circular\",\"Normativa Internacional\",\"Indicadores de Desempeño\"]",
+   "inversion": "₡65,000 (I.V.I. incluido). Consulta por descuentos especiales para grupos corporativos o estudiantes.",
+   "orden": 6
+  }
+ ],
+ "servicios": [
+  {
+   "nombre": "Cursos y capacitaciones",
+   "slug": "cursos-capacitaciones",
+   "icono": "/PNGS/Icono_CURSOS.png",
+   "portada": "/PNGS/PORTADA_CURSOS.png",
+   "titulo": "Formación Técnica para la Prevención",
+   "label": "Cursos y Capacitaciones",
+   "descripcion": "Diseñamos e impartimos programas de capacitación en salud ocupacional, seguridad industrial y ambiente, adaptados a las necesidades de cada organización, con metodologías prácticas y contenidos alineados con la normativa vigente.",
+   "orden": 0
+  },
+  {
+   "nombre": "Gestión preventiva",
+   "slug": "gestion-preventiva",
+   "icono": "/PNGS/Icono_GESTION.png",
+   "portada": "/PNGS/PORTADA_GESTION.png",
+   "titulo": "Seguridad y Bienestar Laboral",
+   "label": "Gestión Preventiva",
+   "descripcion": "<strong>Brindamos soluciones integrales</strong> en gestión de riesgos laborales, orientadas a la protección de la salud de los colaboradores, el cumplimiento normativo y la mejora continua de las condiciones de trabajo.",
+   "orden": 1
+  },
+  {
+   "nombre": "Programa de emergencias",
+   "slug": "programa-emergencias",
+   "icono": "/PNGS/Icono_EMERGECIAS.png",
+   "portada": "/PNGS/PORTADA_EMERGENCIAS.png",
+   "titulo": "Expertos en Proteger la Vida y su Empresa",
+   "label": "Programa de Emergencias",
+   "descripcion": "<strong>Desarrollamos e implementamos programas integrales de emergencias</strong> orientados a proteger la vida, las instalaciones y la continuidad operativa de las organizaciones.",
+   "orden": 2
+  },
+  {
+   "nombre": "Gestión ambiental",
+   "slug": "gestion-ambiental",
+   "icono": "/PNGS/Icono_AMBIENTAL.png",
+   "portada": "/PNGS/PORTADA_AMBIENTE.png",
+   "titulo": "Gestión Ambiental Empresarial",
+   "label": "Gestión Ambiental",
+   "descripcion": "Asesoramos a las organizaciones en el diseño, implementación y seguimiento de sistemas de gestión ambiental, promoviendo prácticas responsables que reducen el impacto ecológico.",
+   "orden": 3
+  },
+  {
+   "nombre": "Ergonomía",
+   "slug": "ergonomia",
+   "icono": "/PNGS/Icono_ERGONOMIA.png",
+   "portada": "/PNGS/PORTADA_ERGONOMIA.png",
+   "titulo": "Optimización del Confort y Rendimiento Laboral",
+   "label": "Ergonomía",
+   "descripcion": "Desarrollamos estudios y proyectos de ergonomía enfocados en la identificación, evaluación y control de riesgos ergonómicos, con el objetivo de reducir lesiones musculoesqueléticas.",
+   "orden": 4
+  },
+  {
+   "nombre": "Operación de máquinas",
+   "slug": "operacion-maquinas",
+   "icono": "/PNGS/Icono_MAQUINAS.png",
+   "portada": "/PNGS/PORTADA_MAQUINAS.png",
+   "titulo": "Ingeniería Especializada en Seguridad Industrial",
+   "label": "Operación de Máquinas",
+   "descripcion": "Ofrecemos una línea integral de servicios especializados orientados a garantizar la seguridad de máquinas, procesos y líneas de producción.",
+   "orden": 5
+  }
+ ],
+ "servicio_cards": [
+  {
+   "slug": "cursos-capacitaciones",
+   "imagen": "/PNGS/Foto_Curso_ergonomia.png",
+   "label": "Cursos especializados",
+   "tooltip": "Programas de formación técnica en salud ocupacional, seguridad industrial, ergonomía y gestión ambiental.",
+   "orden": 0
+  },
+  {
+   "slug": "cursos-capacitaciones",
+   "imagen": "/PNGS/Foto_Maquinas_capacitacion.png",
+   "label": "Capacitaciones In Company",
+   "tooltip": "Talleres y seminarios diseñados a medida para las necesidades específicas de cada empresa.",
+   "orden": 1
+  },
+  {
+   "slug": "cursos-capacitaciones",
+   "imagen": "/PNGS/Foto_Maquinas_certificacion.png",
+   "label": "Certificaciones profesionales",
+   "tooltip": "Preparación para certificaciones nacionales e internacionales en seguridad y salud ocupacional.",
+   "orden": 2
+  },
+  {
+   "slug": "gestion-preventiva",
+   "imagen": "/PNGS/Foto_Maquinas_auditoria.png",
+   "label": "Auditoría Interna",
+   "tooltip": "Realización de auditorías internas en salud ocupacional y seguridad laboral para evaluar el cumplimiento normativo.",
+   "orden": 0
+  },
+  {
+   "slug": "gestion-preventiva",
+   "imagen": "/PNGS/Foto_Maquinas_programa.png",
+   "label": "Programa de salud ocupacional y gestión preventiva",
+   "tooltip": "Diseño, implementación y seguimiento de programas de salud ocupacional y gestión preventiva.",
+   "orden": 1
+  },
+  {
+   "slug": "gestion-preventiva",
+   "imagen": "/PNGS/Foto_Maquinas_estudios.png",
+   "label": "Estudios de higiene industrial",
+   "tooltip": "Elaboración de estudios técnicos especializados en higiene industrial: ruido, iluminación y agentes químicos.",
+   "orden": 2
+  },
+  {
+   "slug": "programa-emergencias",
+   "imagen": "/PNGS/Foto_Maquinas_programa.png",
+   "label": "Programa de atención de emergencias",
+   "tooltip": "Diseño y elaboración del Programa de Atención de Emergencias conforme a la normativa del Ministerio de Salud.",
+   "orden": 0
+  },
+  {
+   "slug": "programa-emergencias",
+   "imagen": "/PNGS/Foto_Maquinas_validacion.png",
+   "label": "Planes de emergencia",
+   "tooltip": "Elaboración de planes de emergencia para incendio, evacuación, primeros auxilios, sismos y otras amenazas.",
+   "orden": 1
+  },
+  {
+   "slug": "programa-emergencias",
+   "imagen": "/PNGS/BLOG_BRIGADAS.png",
+   "label": "Brigadas de emergencia",
+   "tooltip": "Conformación y capacitación de brigadas de emergencia: evacuación, primeros auxilios, combate de incendios.",
+   "orden": 2
+  },
+  {
+   "slug": "programa-emergencias",
+   "imagen": "/PNGS/Foto_Maquinas_capacitacion.png",
+   "label": "Acompañamiento a brigadas de emergencia",
+   "tooltip": "Acompañamiento técnico continuo a las brigadas de emergencia, incluyendo asesoría, simulacros y mejora continua.",
+   "orden": 3
+  },
+  {
+   "slug": "gestion-ambiental",
+   "imagen": "/PNGS/PORTADA_AMBIENTE.png",
+   "label": "Bandera Azul",
+   "tooltip": "Acompañamiento integral para la obtención y mantenimiento del galardón Bandera Azul Ecológica.",
+   "orden": 0
+  },
+  {
+   "slug": "gestion-ambiental",
+   "imagen": "/PNGS/Foto_Maquinas_auditoria.png",
+   "label": "Auditoría en ISO 14001",
+   "tooltip": "Auditorías internas y preparación para certificación bajo el estándar ISO 14001.",
+   "orden": 1
+  },
+  {
+   "slug": "gestion-ambiental",
+   "imagen": "/PNGS/Foto_Curso_ambiental.png",
+   "label": "Programa de residuos",
+   "tooltip": "Diseño, implementación y seguimiento de programas de gestión de residuos adaptados a cada organización.",
+   "orden": 2
+  },
+  {
+   "slug": "ergonomia",
+   "imagen": "/PNGS/Foto_Maquinas_evaluacion.png",
+   "label": "Mapa de riesgos ergonómicos",
+   "tooltip": "Elaboración de mapas de riesgos ergonómicos para identificar y priorizar puestos con mayor exposición.",
+   "orden": 0
+  },
+  {
+   "slug": "ergonomia",
+   "imagen": "/PNGS/Foto_Curso_ergonomia.png",
+   "label": "Proyectos de rediseño ergonómico",
+   "tooltip": "Desarrollo de propuestas de rediseño de puestos de trabajo, equipos y métodos para controlar factores de riesgo.",
+   "orden": 1
+  },
+  {
+   "slug": "ergonomia",
+   "imagen": "/PNGS/Foto_Maquinas_estudios.png",
+   "label": "Estudios ergonómicos especializados",
+   "tooltip": "Aplicación de metodologías RULA, REBA, NIOSH, OCRA para evaluación profunda de riesgos ergonómicos.",
+   "orden": 2
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_evaluacion.png",
+   "label": "Evaluación de riesgos de máquinas",
+   "tooltip": "",
+   "orden": 0
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_estudios.png",
+   "label": "Estudios eléctricos y automatización industrial",
+   "tooltip": "",
+   "orden": 1
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_auditoria.png",
+   "label": "Auditoría técnica de máquinas",
+   "tooltip": "",
+   "orden": 2
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_validacion.png",
+   "label": "Validación de sistemas de seguridad",
+   "tooltip": "",
+   "orden": 3
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_diseno.png",
+   "label": "Diseño e implementación industrial",
+   "tooltip": "",
+   "orden": 4
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_programa.png",
+   "label": "Programa de seguridad de máquinas",
+   "tooltip": "",
+   "orden": 5
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_certificacion.png",
+   "label": "Certificación de máquinas",
+   "tooltip": "",
+   "orden": 6
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_capacitacion.png",
+   "label": "Capacitación técnica (In Company)",
+   "tooltip": "",
+   "orden": 7
+  },
+  {
+   "slug": "operacion-maquinas",
+   "imagen": "/PNGS/Foto_Maquinas_garantia.png",
+   "label": "Garantía de servicio",
+   "tooltip": "",
+   "orden": 8
+  }
+ ]
+}

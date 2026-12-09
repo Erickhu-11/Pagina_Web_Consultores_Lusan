@@ -1,43 +1,39 @@
 # Fuentes locales (no necesarias, el sitio usa Google Fonts CDN)
 TIPOGRAFIAS/
+fonts/
 
-# macOS
+# macOS / Windows
 .DS_Store
 **/.DS_Store
 PNGS/._*
-PNGS/._.DS_Store
-
-# Windows
 Thumbs.db
 
-# Python
-*.pyc
-__pycache__/
-
-# Claude Code (local AI config)
+# Claude Code (configuración local)
 .claude/
 
-# Node
+# Node (solo para compilar sibo-app)
 node_modules/
-
-# Database
-database/*.db
-database/*.db-shm
-database/*.db-wal
-
-# Uploads (user-uploaded files)
-uploads/
-
-# Environment secrets
-.env
-
-# Editor
-.vscode/settings.json
-*.log
 
 # GitHub Actions self-hosted runner (contiene credenciales, nunca subir)
 actions-runner/
 
-# Archivos comprimidos de respaldo
+# Backend PHP: configuración con claves y estado de instalación
+backend/config.php
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Imágenes subidas desde el panel (viven solo en el servidor)
+public/uploads/*
+!public/uploads/.htaccess
+
+# Bases SQLite de la versión anterior en Node
+*.db
+*.db-shm
+*.db-wal
+
+# Varios
+.env
+*.log
 *.zip
 *.rar
+.vscode/settings.json

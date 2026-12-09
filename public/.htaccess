@@ -1,0 +1,30 @@
+# Consultores LUSAN — reglas de Apache para public_html
+
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Pasar el header Authorization a PHP (necesario para los tokens de login)
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # API: todo /api/... lo atiende api/index.php
+  RewriteCond %{REQUEST_URI} !^/api/index\.php$
+  RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+
+  # Portal SIBö (React): las rutas internas cargan sibo/index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^sibo(/.*)?$ sibo/index.html [L]
+
+  # URLs sin .html (ej: /nosotros/mision → /nosotros/mision.html)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# No servir archivos sensibles aunque llegaran a subirse por error
+<FilesMatch "(^\.|\.(env|sql|db|db-wal|db-shm|log|md|json\.bak)$)">
+  Require all denied
+</FilesMatch>

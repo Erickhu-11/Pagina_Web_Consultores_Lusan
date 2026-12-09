@@ -4,6 +4,15 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  /* --- Enlace al portal SIBö en la barra de navegación --- */
+  (function addSiboLink() {
+    const links = document.querySelector('.navbar__links');
+    if (!links || links.querySelector('a[href="/sibo/"]')) return;
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="/sibo/">PORTAL SIBö</a>';
+    links.appendChild(li);
+  })();
+
   /* --- Active nav link: auto-detect by current URL --- */
   (function setActiveNav() {
     document.querySelectorAll('.navbar__links > li').forEach(li => li.classList.remove('active'));

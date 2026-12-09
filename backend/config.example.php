@@ -1,0 +1,53 @@
+<?php
+/**
+ * Configuración del backend LUSAN + SIBö.
+ *
+ * 1. Copiá este archivo como config.php en la misma carpeta.
+ * 2. Llená los datos de la base de datos MySQL que creaste en cPanel.
+ * 3. Cambiá TODAS las claves que dicen "cambiar".
+ *
+ * config.php NO se sube a GitHub (está en .gitignore).
+ */
+return [
+    // --- Base de datos MySQL (cPanel → Manage My Databases) ---
+    'db' => [
+        'host'     => 'localhost',
+        'port'     => 3306,
+        'name'     => 'ehslusan_lusan',      // nombre completo, con el prefijo de cPanel
+        'user'     => 'ehslusan_lusan',      // usuario completo, con el prefijo de cPanel
+        'password' => 'cambiar-clave-de-la-base-de-datos',
+    ],
+
+    // --- Seguridad: usá textos largos y aleatorios (mínimo 32 caracteres) ---
+    'jwt_secret'               => 'cambiar-clave-jwt-lusan',
+    'sibo_jwt_secret'          => 'cambiar-clave-jwt-sibo',
+    'sibo_jwt_refresh_secret'  => 'cambiar-clave-refresh-sibo',
+
+    // --- Administradores que se crean la primera vez (si no existen) ---
+    'lusan_admin' => [
+        'nombre'   => 'Administrador LUSAN',
+        'email'    => 'admin@lusan.com',
+        'password' => 'cambiar-clave-admin',
+    ],
+    'sibo_admin' => [
+        'nombre'   => 'Administrador LUSAN',
+        'correo'   => 'admin@sibo.lusan.com',
+        'password' => 'cambiar-clave-admin-sibo',
+    ],
+
+    // --- Sitio y correo (notificaciones del blog a suscriptores) ---
+    'site_url'   => 'https://ehslusan.com',
+    'from_email' => 'blog@ehslusan.com',
+    'smtp' => [
+        'host' => '',            // ej: mail.ehslusan.com  (vacío = no enviar correos)
+        'port' => 465,           // 465 (SSL) o 587 (TLS)
+        'user' => '',            // ej: blog@ehslusan.com
+        'pass' => '',
+    ],
+
+    // --- Orígenes extra permitidos para CORS (desarrollo local de SIBö con Vite) ---
+    'cors_origins' => ['http://localhost:5173', 'http://127.0.0.1:5173'],
+
+    // Mostrar errores detallados en las respuestas (solo para desarrollo)
+    'debug' => false,
+];
