@@ -1,14 +1,49 @@
 <?php
 declare(strict_types=1);
 
+/** Tareas lentas (como enviar correos) que se ejecutan después de responder al navegador. */
+$GLOBALS['__after_response'] = [];
+
+function after_response(callable $task): void
+{
+    $GLOBALS['__after_response'][] = $task;
+}
+
 /**
  * Envía una respuesta JSON y termina la ejecución.
+ * Si hay tareas pendientes (after_response), se cierra la conexión con el navegador primero
+ * y luego se ejecutan, para que el visitante no tenga que esperar el envío de correos.
  */
 function respond($data, int $status = 200): void
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+
+    $tasks = $GLOBALS['__after_response'];
+    $GLOBALS['__after_response'] = [];
+    if ($tasks) {
+        ignore_user_abort(true);
+        set_time_limit(300);
+        if (function_exists('fastcgi_finish_request')) {
+            fastcgi_finish_request(); // PHP-FPM (cPanel): el navegador recibe la respuesta ya
+        } elseif (function_exists('litespeed_finish_request')) {
+            litespeed_finish_request();
+        } else {
+            flush();
+        }
+        foreach ($tasks as $task) {
+            try {
+                $task();
+            } catch (Throwable $e) {
+                if (function_exists('log_api_error')) {
+                    log_api_error($e);
+                } else {
+                    error_log('[API] ' . $e->getMessage());
+                }
+            }
+        }
+    }
     exit;
 }
 

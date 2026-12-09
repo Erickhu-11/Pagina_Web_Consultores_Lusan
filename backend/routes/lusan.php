@@ -96,14 +96,18 @@ $sendWelcome = function (string $email) use ($unsubscribeFooter): void {
          <p style="margin:0 0 18px;">A partir de ahora te enviaremos un correo cada vez que publiquemos un nuevo artículo en el blog de LUSAN sobre salud, seguridad y ambiente laboral.</p>
          <p style="margin:0 0 22px;">' . Mailer::button($site . '/blog/index.html', 'Ver el blog') . '</p>',
         $unsubscribeFooter($email));
-    try {
-        Mailer::send($email, 'Suscripción confirmada · Blog LUSAN', $html);
-    } catch (Throwable $ex) {
-        error_log('[Email] No se pudo enviar la bienvenida a ' . $email . ': ' . $ex->getMessage());
-    }
+    after_response(function () use ($email, $html) {
+        try {
+            Mailer::send($email, 'Suscripción confirmada · Blog LUSAN', $html);
+        } catch (Throwable $ex) {
+            log_api_error(new RuntimeException('No se pudo enviar la bienvenida a ' . $email . ': ' . $ex->getMessage()));
+        }
+    });
 };
 
 $notifySubscribers = function (array $post) use ($unsubscribeFooter): void {
+    // Se ejecuta después de responder al panel, para no hacer esperar al publicar
+    after_response(function () use ($post, $unsubscribeFooter) {
     $subs = Db::all('SELECT email, nombre FROM subscribers WHERE active = 1');
     if (!$subs) {
         return;
@@ -127,10 +131,11 @@ $notifySubscribers = function (array $post) use ($unsubscribeFooter): void {
                 Mailer::layout($post['titulo'], $content, $unsubscribeFooter($sub['email'])));
             $enviados++;
         } catch (Throwable $ex) {
-            error_log('[Email] Error notificando a ' . $sub['email'] . ': ' . $ex->getMessage());
+            log_api_error(new RuntimeException('Error notificando a ' . $sub['email'] . ': ' . $ex->getMessage()));
         }
     }
     error_log("[Email] Publicación \"{$post['titulo']}\" notificada a $enviados de " . count($subs) . ' suscriptores');
+    });
 };
 
 $admin = $requireRole('administrador');
@@ -631,13 +636,16 @@ $router->post('/contact', function (Request $req) {
          <p style="margin:0 0 22px;">' . Mailer::button('mailto:' . $email . '?subject=' . rawurlencode('Re: su mensaje a Consultores LUSAN'), 'Responder a ' . $nombre) . '</p>',
         'Puede responder directamente a este correo: la respuesta le llegará a ' . $e($email) . '.');
 
-    try {
-        Mailer::send((string)config('contact_to', 'info@ehslusan.com'), 'Nuevo mensaje de contacto: ' . $nombre, $html, $email, $nombre);
-        Db::run('UPDATE contact_messages SET correo_enviado = 1 WHERE id = ?', [$id]);
-    } catch (Throwable $ex) {
-        // El mensaje queda guardado en la base de datos aunque el correo falle
-        error_log('[Email] No se pudo enviar el mensaje de contacto #' . $id . ': ' . $ex->getMessage());
-    }
+    // El correo se envía después de responder: el visitante no espera al servidor de correo
+    after_response(function () use ($nombre, $email, $html, $id) {
+        try {
+            Mailer::send((string)config('contact_to', 'info@ehslusan.com'), 'Nuevo mensaje de contacto: ' . $nombre, $html, $email, $nombre);
+            Db::run('UPDATE contact_messages SET correo_enviado = 1 WHERE id = ?', [$id]);
+        } catch (Throwable $ex) {
+            // El mensaje queda guardado en la base de datos aunque el correo falle
+            log_api_error(new RuntimeException('No se pudo enviar el mensaje de contacto #' . $id . ': ' . $ex->getMessage()));
+        }
+    });
     respond(['message' => $ok], 201);
 });
 
