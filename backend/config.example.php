@@ -35,13 +35,18 @@ return [
         'password' => 'cambiar-clave-admin-sibo',
     ],
 
-    // --- Sitio y correo (notificaciones del blog a suscriptores) ---
+    // --- Sitio y correo ---
     'site_url'   => 'https://ehslusan.com',
-    'from_email' => 'blog@ehslusan.com',
+    'from_email' => 'contacto@ehslusan.com',   // remitente de todos los correos (debe ser del dominio)
+    'from_name'  => 'Consultores LUSAN',
+    'contact_to' => 'erickhdezu@gmail.com',    // a dónde llegan los mensajes del formulario Contáctenos
+
+    // SMTP (recomendado). Si 'host' queda vacío se usa el correo del servidor (mail() de PHP).
+    // Datos en cPanel → Cuentas de correo electrónico → "Connect Devices" del buzón.
     'smtp' => [
-        'host' => '',            // ej: mail.ehslusan.com  (vacío = no enviar correos)
+        'host' => '',            // ej: mail.ehslusan.com
         'port' => 465,           // 465 (SSL) o 587 (TLS)
-        'user' => '',            // ej: blog@ehslusan.com
+        'user' => '',            // ej: contacto@ehslusan.com
         'pass' => '',
     ],
 

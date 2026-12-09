@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darse de baja – Blog LUSAN</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper"><nav class="navbar">
+    <div class="navbar__logo">
+      <a href="../index.html"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></a>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="../index.html">INICIO</a></li>
+      <li>
+        <span>NOSOTROS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../nosotros/quienes-somos.html">¿Quiénes somos?</a></li>
+          <li><a href="../nosotros/mision.html">Misión</a></li>
+          <li><a href="../nosotros/vision.html">Visión</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html">BLOG</a></li>
+      <li>
+        <span>SERVICIOS ▾</span>
+        <ul class="dropdown">
+          <li><a href="../servicios/cursos-capacitaciones.html">Cursos y capacitaciones</a></li>
+          <li><a href="../servicios/gestion-preventiva.html">Gestión preventiva</a></li>
+          <li><a href="../servicios/programa-emergencias.html">Programa de emergencias</a></li>
+          <li><a href="../servicios/gestion-ambiental.html">Gestión ambiental</a></li>
+          <li><a href="../servicios/ergonomia.html">Ergonomía</a></li>
+          <li><a href="../servicios/operacion-maquinas.html">Operación de máquinas</a></li>
+        </ul>
+      </li>
+      <!-- SKÖL oculto mientras está en desarrollo: <li><a href="../skol/index.html">SKÖL</a></li> -->
+      <li><a href="../contactenos/index.html">CONTÁCTENOS</a></li>
+    </ul>
+  </nav></div>
+
+  <main style="flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:80px 24px;">
+    <section class="subscribe-box" style="margin:0;max-width:560px;">
+      <h3 id="bajaTitulo">Procesando…</h3>
+      <p id="bajaTexto">Estamos actualizando su suscripción al blog.</p>
+      <p><a href="index.html" style="color:var(--dark-blue);font-weight:700;">Volver al blog</a></p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo"><img src="../PNGS/LOGO_BLANCO.png" alt="LUSAN" /></div>
+    <div class="footer__links">
+      <a href="../nosotros/quienes-somos.html">Nosotros</a>
+      <a href="index.html">Blog</a>
+      <a href="../servicios/cursos-capacitaciones.html">Servicios</a>
+      <!-- <a href="../skol/index.html">Sköl</a> -->
+      <a href="../contactenos/index.html">Contáctenos</a>
+    </div>
+    <span class="footer__copy">&copy; 2024 Consultores Lusan. Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (async () => {
+      const q = new URLSearchParams(location.search);
+      const titulo = document.getElementById('bajaTitulo');
+      const texto = document.getElementById('bajaTexto');
+      try {
+        const res = await fetch('/api/subscribers/baja', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: q.get('email') || '', token: q.get('t') || '' })
+        });
+        const data = await res.json();
+        titulo.textContent = res.ok ? 'Suscripción cancelada' : 'No pudimos procesar la baja';
+        texto.textContent = data.message || data.error;
+      } catch {
+        titulo.textContent = 'No pudimos procesar la baja';
+        texto.textContent = 'Intente de nuevo en unos minutos.';
+      }
+    })();
+  </script>
+</body>
+</html>

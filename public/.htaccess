@@ -8,6 +8,9 @@ DirectoryIndex index.html index.php
   # Pasar el header Authorization a PHP (necesario para los tokens de login)
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+  # SKÖL oculto mientras está en desarrollo (borrar estas 2 líneas para publicarlo)
+  RewriteRule ^skol(/.*)?$ / [R=302,L]
+
   # API: todo /api/... lo atiende api/index.php
   RewriteCond %{REQUEST_URI} !^/api/index\.php$
   RewriteRule ^api(/.*)?$ api/index.php [L,QSA]

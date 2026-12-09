@@ -35,10 +35,29 @@ deploy.sh        Lo ejecuta cPanel al hacer "Deploy HEAD Commit"
    - datos de la base del paso 2,
    - las tres claves `jwt` (textos largos y aleatorios),
    - contraseñas de los administradores iniciales de LUSAN y SIBö,
-   - (opcional) datos SMTP para avisar a los suscriptores del blog.
-5. Abrir **https://ehslusan.com/api/health** → debe responder `{"status":"ok",...}`.
+   - correo: `contact_to` (a dónde llegan los mensajes de Contáctenos) y `from_email`.
+5. **Correo** (formulario de contacto y avisos del blog):
+   - Funciona sin configurar nada usando el correo del servidor, pero para que no caiga en spam se recomienda
+     crear un buzón en *Correo electrónico → Cuentas de correo* (ej. `contacto@ehslusan.com`) y poner sus datos
+     en `smtp` dentro de `config.php` (host `mail.ehslusan.com`, puerto 465).
+   - En *Correo electrónico → Email Deliverability* revisar que SPF y DKIM estén en verde.
+6. Abrir **https://ehslusan.com/api/health** → debe responder `{"status":"ok",...}`.
    Esa primera llamada crea las tablas y los datos iniciales (servicios, cursos SKOL, posts del blog).
-6. Entrar a **/auth/login.html** (sitio) y a **/sibo/** (portal) con los administradores configurados.
+7. Entrar a **/auth/login.html** (sitio) y a **/sibo/** (portal) con los administradores configurados.
+
+## Funciones con correo
+
+- **Contáctenos**: guarda el mensaje y lo envía a `contact_to`. Responder al correo le contesta directo al visitante.
+  Incluye validación, campo trampa antispam y máximo 5 mensajes por hora desde la misma conexión.
+- **Blog**: los visitantes se suscriben desde el blog o desde cada publicación y reciben un correo de bienvenida.
+  Al **publicar** un post, cada suscriptor recibe un aviso con el enlace directo. Todos los correos traen
+  un enlace para darse de baja (`/blog/baja.html`).
+
+## SKÖL
+
+Está oculto mientras sigue en desarrollo: sin enlaces en menú/footer y `/skol` redirige al inicio
+(regla en `public/.htaccess`). Se sigue administrando desde el panel. Para publicarlo, borrar esa regla
+y quitar los comentarios `<!-- SKÖL oculto ... -->` de los HTML.
 
 ## Actualizar el sitio
 

@@ -1526,3 +1526,126 @@ ul {
     padding: 48px 24px;
   }
 }
+
+/* =========================================
+   AJUSTES QA (diciembre 2026)
+   ========================================= */
+
+/* Footer siempre al final de la pantalla, aunque la página tenga poco contenido */
+body:has(> .footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body:has(> .footer) > .footer {
+  margin-top: auto;
+}
+body:has(> .footer) > .service-layout {
+  flex: 1 0 auto;
+}
+
+/* Tooltip de tarjetas: se abre hacia la izquierda si no cabe a la derecha (lo decide main.js) */
+.card--tooltip-left .card__tooltip {
+  left: auto;
+  right: calc(100% + 12px);
+}
+.card--tooltip-below .card__tooltip {
+  left: 0;
+  right: auto;
+  top: calc(100% + 8px);
+  width: min(300px, calc(100vw - 32px));
+}
+@media (max-width: 900px) {
+  .card__tooltip {
+    left: 0;
+    right: auto;
+    top: calc(100% + 8px);
+    width: min(300px, calc(100vw - 32px));
+  }
+}
+
+/* Foto de inicio: centrar a la persona */
+.hero__image img {
+  object-position: 38% center;
+}
+
+/* Foto de contáctenos ocupando todo el panel derecho */
+.contact-image-section--photo {
+  background: none;
+}
+.contact-image-section--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% center;
+  position: absolute;
+  inset: 0;
+}
+
+/* Íconos de redes sociales */
+.social-links__item svg {
+  display: block;
+}
+
+/* Caja de suscripción reutilizable (post del blog) */
+.subscribe-box {
+  max-width: 760px;
+  margin: 48px auto 0;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(45,184,122,0.10), rgba(28,78,130,0.08));
+  text-align: center;
+}
+.subscribe-box h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: var(--dark-blue);
+}
+.subscribe-box p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.subscribe-box form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.subscribe-box input {
+  flex: 1 1 260px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+}
+.subscribe-box button {
+  padding: 12px 26px;
+  background: #2DB87A;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.subscribe-box button:disabled { opacity: 0.6; cursor: default; }
+.subscribe-box__msg { margin-top: 10px; font-size: 13px; }
+
+/* Honeypot antispam: invisible para personas */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
+/* Mensaje de estado del formulario de contacto */
+.form-status { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 1em; }
+.form-status--ok { color: #16a34a; }
+.form-status--error { color: #dc2626; }
+.form-submit:disabled { opacity: 0.6; cursor: default; }
+
+/* El tooltip no bloquea el mouse: se puede pasar directo a la tarjeta de al lado */
+.card__tooltip { pointer-events: none; }

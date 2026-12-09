@@ -84,5 +84,8 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   email VARCHAR(255) NOT NULL,
   mensaje TEXT NOT NULL,
   leido TINYINT NOT NULL DEFAULT 0,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  ip VARCHAR(45),
+  correo_enviado TINYINT NOT NULL DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_contact_ip (ip, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

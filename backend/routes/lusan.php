@@ -75,40 +75,62 @@ $saveUpload = function (Request $req, string $field): ?string {
     return '/uploads/' . $name;
 };
 
-$notifySubscribers = function (array $post): void {
+/** Token para el enlace "darse de baja" (no se puede adivinar sin la clave del servidor). */
+$unsubscribeToken = fn(string $email): string => substr(hash_hmac('sha256', strtolower($email), (string)config('jwt_secret')), 0, 32);
+
+$unsubscribeUrl = function (string $email) use ($unsubscribeToken): string {
+    $site = rtrim((string)config('site_url', ''), '/');
+    return $site . '/blog/baja.html?email=' . rawurlencode($email) . '&t=' . $unsubscribeToken($email);
+};
+
+$unsubscribeFooter = function (string $email) use ($unsubscribeUrl): string {
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    return 'Recibiste este correo porque estás suscrito al blog de Consultores LUSAN. '
+        . '<a href="' . $e($unsubscribeUrl($email)) . '" style="color:#64748b;">Darme de baja</a>';
+};
+
+$sendWelcome = function (string $email) use ($unsubscribeFooter): void {
+    $site = rtrim((string)config('site_url', ''), '/');
+    $html = Mailer::layout('Suscripción confirmada',
+        '<h1 style="margin:0 0 12px;font-size:22px;color:#1C4E82;">¡Gracias por suscribirte!</h1>
+         <p style="margin:0 0 18px;">A partir de ahora te enviaremos un correo cada vez que publiquemos un nuevo artículo en el blog de LUSAN sobre salud, seguridad y ambiente laboral.</p>
+         <p style="margin:0 0 22px;">' . Mailer::button($site . '/blog/index.html', 'Ver el blog') . '</p>',
+        $unsubscribeFooter($email));
+    try {
+        Mailer::send($email, 'Suscripción confirmada · Blog LUSAN', $html);
+    } catch (Throwable $ex) {
+        error_log('[Email] No se pudo enviar la bienvenida a ' . $email . ': ' . $ex->getMessage());
+    }
+};
+
+$notifySubscribers = function (array $post) use ($unsubscribeFooter): void {
     $subs = Db::all('SELECT email, nombre FROM subscribers WHERE active = 1');
     if (!$subs) {
-        return;
-    }
-    if (!Mailer::configured()) {
-        error_log('[Email] SMTP no configurado. Se notificaría a ' . count($subs) . ' suscriptores sobre: "' . $post['titulo'] . '"');
         return;
     }
     $site = rtrim((string)config('site_url', ''), '/');
     $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
     $postUrl = $site . '/blog/post.html?id=' . $post['id'];
-    $imgTag = $post['imagen_principal']
-        ? '<img src="' . $e($site . $post['imagen_principal']) . '" alt="' . $e($post['titulo']) . '" style="width:100%;max-width:600px;border-radius:12px;margin-bottom:20px;" />'
+    $img = $post['imagen_principal']
+        ? '<a href="' . $e($postUrl) . '"><img src="' . $e(preg_match('#^https?://#', $post['imagen_principal']) ? $post['imagen_principal'] : $site . $post['imagen_principal'])
+          . '" alt="" width="544" style="width:100%;max-width:544px;border-radius:10px;margin:0 0 18px;display:block;border:0;" /></a>'
         : '';
-    $html = '
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
-        <div style="text-align:center;margin-bottom:24px;">
-          <img src="' . $e($site) . '/PNGS/LOGO_COLOR.png" alt="LUSAN" style="height:40px;" />
-        </div>
-        <h1 style="color:#1C4E82;font-size:22px;">' . $e($post['titulo']) . '</h1>
-        ' . $imgTag . '
-        <p style="color:#444;font-size:15px;line-height:1.7;">' . $e($post['descripcion']) . '</p>
-        <a href="' . $e($postUrl) . '" style="display:inline-block;background:#2DB87A;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:16px;">Leer publicación completa</a>
-        <hr style="border:none;border-top:1px solid #eee;margin:32px 0;" />
-        <p style="color:#999;font-size:11px;">Recibiste este correo porque estás suscrito al blog de Consultores LUSAN.</p>
-      </div>';
-    try {
-        foreach ($subs as $sub) {
-            Mailer::send($sub['email'], 'Nuevo en el Blog: ' . $post['titulo'], $html);
+    $content = '<p style="margin:0 0 6px;font-size:12px;letter-spacing:1px;color:#2DB87A;font-weight:bold;">NUEVA PUBLICACIÓN EN EL BLOG</p>
+        <h1 style="margin:0 0 16px;font-size:22px;line-height:1.35;color:#1C4E82;">' . $e($post['titulo']) . '</h1>'
+        . $img
+        . ($post['descripcion'] ? '<p style="margin:0 0 22px;">' . $e($post['descripcion']) . '</p>' : '')
+        . '<p style="margin:0 0 22px;">' . Mailer::button($postUrl, 'Leer publicación completa') . '</p>';
+    $enviados = 0;
+    foreach ($subs as $sub) {
+        try {
+            Mailer::send($sub['email'], 'Nuevo en el Blog: ' . $post['titulo'],
+                Mailer::layout($post['titulo'], $content, $unsubscribeFooter($sub['email'])));
+            $enviados++;
+        } catch (Throwable $ex) {
+            error_log('[Email] Error notificando a ' . $sub['email'] . ': ' . $ex->getMessage());
         }
-    } catch (Throwable $ex) {
-        error_log('[Email] Error enviando notificaciones: ' . $ex->getMessage());
     }
+    error_log("[Email] Publicación \"{$post['titulo']}\" notificada a $enviados de " . count($subs) . ' suscriptores');
 };
 
 $admin = $requireRole('administrador');
@@ -352,21 +374,29 @@ $router->delete('/posts/:id', $authenticateToken, $admin, function (Request $req
 
 // ===================== /api/subscribers =====================
 
-$router->post('/subscribers', function (Request $req) {
-    $email = $req->input('email');
-    if (!$email) {
+$router->post('/subscribers', function (Request $req) use ($sendWelcome) {
+    if (trim((string)$req->input('website')) !== '') { // honeypot antispam
+        respond(['message' => 'Suscripción exitosa. Recibirás notificaciones de nuevas publicaciones.'], 201);
+    }
+    $email = strtolower(trim((string)$req->input('email')));
+    if ($email === '') {
         respond(['error' => 'El correo es requerido'], 400);
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
+        respond(['error' => 'Ingresá un correo electrónico válido'], 400);
     }
     $existing = Db::one('SELECT * FROM subscribers WHERE email = ?', [$email]);
     if ($existing) {
         if (!$existing['active']) {
             Db::run('UPDATE subscribers SET active = 1 WHERE id = ?', [$existing['id']]);
+            $sendWelcome($email);
             respond(['message' => 'Suscripción reactivada exitosamente']);
         }
         respond(['message' => 'Ya estás suscrito al blog']);
     }
-    Db::run('INSERT INTO subscribers (email, nombre) VALUES (?, ?)', [$email, $req->input('nombre') ?: '']);
-    respond(['message' => 'Suscripción exitosa. Recibirás notificaciones de nuevas publicaciones.'], 201);
+    Db::run('INSERT INTO subscribers (email, nombre) VALUES (?, ?)', [$email, mb_substr(trim((string)$req->input('nombre')), 0, 255)]);
+    $sendWelcome($email);
+    respond(['message' => 'Suscripción exitosa. Te enviamos un correo de confirmación y recibirás las nuevas publicaciones.'], 201);
 });
 
 $router->delete('/subscribers', function (Request $req) {
@@ -374,8 +404,19 @@ $router->delete('/subscribers', function (Request $req) {
     if (!$email) {
         respond(['error' => 'Email requerido'], 400);
     }
-    Db::run('UPDATE subscribers SET active = 0 WHERE email = ?', [$email]);
+    Db::run('UPDATE subscribers SET active = 0 WHERE email = ?', [strtolower(trim((string)$email))]);
     respond(['message' => 'Suscripción cancelada']);
+});
+
+// Baja desde el enlace del correo (verifica el token para que nadie dé de baja a otros)
+$router->post('/subscribers/baja', function (Request $req) use ($unsubscribeToken) {
+    $email = strtolower(trim((string)$req->input('email')));
+    $token = (string)$req->input('token');
+    if ($email === '' || !hash_equals($unsubscribeToken($email), $token)) {
+        respond(['error' => 'El enlace para darse de baja no es válido.'], 400);
+    }
+    Db::run('UPDATE subscribers SET active = 0 WHERE email = ?', [$email]);
+    respond(['message' => 'Listo, ya no recibirás correos del blog de LUSAN.']);
 });
 
 $router->get('/subscribers', $authenticateToken, $admin, function () {
@@ -549,14 +590,55 @@ $router->post('/servicios/:id/cards', $authenticateToken, $staff, function (Requ
 // ===================== /api/contact =====================
 
 $router->post('/contact', function (Request $req) {
-    $nombre = $req->input('nombre');
-    $email = $req->input('email');
-    $mensaje = $req->input('mensaje');
-    if (!$nombre || !$email || !$mensaje) {
+    $ok = '¡Mensaje enviado! Nos pondremos en contacto con usted pronto.';
+    if (trim((string)$req->input('website')) !== '') { // honeypot: los bots llenan este campo oculto
+        respond(['message' => $ok], 201);
+    }
+    $nombre = trim((string)$req->input('nombre'));
+    $email = trim((string)$req->input('email'));
+    $mensaje = trim((string)$req->input('mensaje'));
+    if ($nombre === '' || $email === '' || $mensaje === '') {
         respond(['error' => 'Nombre, email y mensaje son requeridos'], 400);
     }
-    Db::run('INSERT INTO contact_messages (nombre, email, mensaje) VALUES (?, ?, ?)', [$nombre, $email, $mensaje]);
-    respond(['message' => '¡Mensaje enviado! Nos pondremos en contacto con usted pronto.'], 201);
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(['error' => 'Ingrese un correo electrónico válido'], 400);
+    }
+    if (mb_strlen($nombre) > 120 || mb_strlen($mensaje) > 5000) {
+        respond(['error' => 'El nombre o el mensaje son demasiado largos'], 400);
+    }
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $recientes = (int)Db::value(
+        'SELECT COUNT(*) FROM contact_messages WHERE ip = ? AND created_at > UTC_TIMESTAMP() - INTERVAL 1 HOUR', [$ip]
+    );
+    if ($recientes >= 5) {
+        respond(['error' => 'Recibimos varios mensajes desde su conexión. Por favor intente de nuevo más tarde.'], 429);
+    }
+
+    Db::run('INSERT INTO contact_messages (nombre, email, mensaje, ip) VALUES (?, ?, ?, ?)', [$nombre, $email, $mensaje, $ip]);
+    $id = Db::lastId();
+
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    $fecha = (new DateTime('now', new DateTimeZone('America/Costa_Rica')))->format('d/m/Y h:i a');
+    $html = Mailer::layout('Nuevo mensaje de contacto',
+        '<p style="margin:0 0 6px;font-size:12px;letter-spacing:1px;color:#2DB87A;font-weight:bold;">FORMULARIO CONTÁCTENOS · EHSLUSAN.COM</p>
+         <h1 style="margin:0 0 18px;font-size:21px;color:#1C4E82;">Nuevo mensaje de ' . $e($nombre) . '</h1>
+         <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 18px;font-size:14px;">
+           <tr><td style="padding:6px 0;color:#64748b;width:90px;">Nombre</td><td style="padding:6px 0;"><strong>' . $e($nombre) . '</strong></td></tr>
+           <tr><td style="padding:6px 0;color:#64748b;">Correo</td><td style="padding:6px 0;"><a href="mailto:' . $e($email) . '" style="color:#1C4E82;">' . $e($email) . '</a></td></tr>
+           <tr><td style="padding:6px 0;color:#64748b;">Fecha</td><td style="padding:6px 0;">' . $e($fecha) . '</td></tr>
+         </table>
+         <div style="background:#f8fafc;border-left:4px solid #2DB87A;border-radius:6px;padding:14px 16px;margin:0 0 22px;">' . nl2br($e($mensaje)) . '</div>
+         <p style="margin:0 0 22px;">' . Mailer::button('mailto:' . $email . '?subject=' . rawurlencode('Re: su mensaje a Consultores LUSAN'), 'Responder a ' . $nombre) . '</p>',
+        'Puede responder directamente a este correo: la respuesta le llegará a ' . $e($email) . '.');
+
+    try {
+        Mailer::send((string)config('contact_to', 'erickhdezu@gmail.com'), 'Nuevo mensaje de contacto: ' . $nombre, $html, $email, $nombre);
+        Db::run('UPDATE contact_messages SET correo_enviado = 1 WHERE id = ?', [$id]);
+    } catch (Throwable $ex) {
+        // El mensaje queda guardado en la base de datos aunque el correo falle
+        error_log('[Email] No se pudo enviar el mensaje de contacto #' . $id . ': ' . $ex->getMessage());
+    }
+    respond(['message' => $ok], 201);
 });
 
 $router->get('/contact', $authenticateToken, $admin, function () {
